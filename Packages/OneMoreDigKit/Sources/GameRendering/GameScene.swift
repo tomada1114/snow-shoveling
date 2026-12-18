@@ -10,7 +10,6 @@ public final class GameScene: SKScene {
 
     override public init(size: CGSize) {
         super.init(size: size)
-        scaleMode = .resizeFill
         backgroundColor = SKColor(red: 0.06, green: 0.09, blue: 0.19, alpha: 1)
         titleLabel.fontSize = 40
         titleLabel.verticalAlignmentMode = .center
