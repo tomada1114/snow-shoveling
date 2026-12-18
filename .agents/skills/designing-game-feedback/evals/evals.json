@@ -25,5 +25,14 @@
     "expected_behavior": [
       "Replace shake and flash with lasting changes in position, color or count, keep every outcome readable without sound, and mark the cue tiers as not yet settled."
     ]
+  },
+  {
+    "skills": [
+      "designing-game-feedback"
+    ],
+    "query": "Make clearing feel more rewarding: confetti and a fanfare on every batch, plus a daily streak bonus.",
+    "expected_behavior": [
+      "List the events with how often each happens and size responses by rarity, keeping inbox zero the largest and aggregating at high clear rates instead of celebrating every batch. Leave the daily streak out because the design rules out return pressure, and present the tiers as a draft for the owner."
+    ]
   }
 ]

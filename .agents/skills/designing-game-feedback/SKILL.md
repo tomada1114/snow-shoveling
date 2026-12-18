@@ -1,6 +1,6 @@
 ---
 name: designing-game-feedback
-description: Design or review how clearing mail looks and feels — rows leaving, batch clears, emptying the trash, the sweep, milestones and inbox zero — and how strong and in what priority haptics fire. Use when a clear feels flat or late, cues compete within one gesture, or an effect must stay readable with sound, haptics or motion reduced.
+description: Design or review how clearing mail looks and feels — rows leaving, batch clears, emptying the trash, the sweep, milestones and inbox zero — how large each moment's reward is, and how strong and in what priority haptics fire. Use when a clear feels flat or late, everything celebrates equally, cues compete within one gesture, a reward mechanic (combo, surprise, streak) is proposed, or an effect must stay readable with sound, haptics or motion reduced.
 ---
 
 # Make every clear visible
@@ -36,8 +36,20 @@ available while effects fade. Keep each moment legible with "振動を切る" an
 "揺れと光を弱める" on: replace shake and flash with a lasting change in
 position, color or count rather than dropping the information.
 
-The tiers for sound, haptics and number animation are not settled yet. Treat
-any proposed tiering as a draft for the owner to decide.
+## Size the response by rarity
+
+Before adding an effect, list the events the gesture produces and how often
+each happens at this point in the game. Common events get a short response,
+rare ones a larger one, and inbox zero stays the largest. An effect on every
+event at full size makes nothing stand out, and by inbox 4 a per-row sound is
+noise. A reward acknowledges what the thumb did; it never becomes pressure or
+the reason to continue. Read
+[reward-design.md](references/reward-design.md) for the draft tiers, which
+reward mechanics fit this game and which the design rules out, and the
+research behind them.
+
+The tiers for sound, haptics and number animation are a draft. Present any
+tiering as a proposal for the owner to settle by playing.
 
 ## Self-check
 
