@@ -1,0 +1,62 @@
+# unread-zero だけに効く Codex の実行ポリシー。
+# ~/.codex/rules/default.rules と合わせて読まれ、複数のルールに当たったときは
+# forbidden > prompt > allow のいちばん厳しいものが勝つ。ここで allow にしても
+# ユーザー層の prompt / forbidden は外れない（例: rm -r、osascript、curl）。
+# 読み込まれるのは ~/.codex/config.toml でこのリポジトリが trusted のときだけ。
+#
+# 方針: ビルド・Simulator・実機転送は確認なしで通す。
+# 消すと戻せないもの、外部やアカウントを変えるものだけ聞く。
+# 一致は先頭からの固定位置なので、サブコマンドの前にオプションを置くと prompt に
+# 当たらず allow になる（例: xcrun simctl --set X erase all）。オプションは後ろに置く。
+
+# ----- allow: 日常の開発と動作確認 -----
+
+prefix_rule(
+    pattern = ["xcodebuild"],
+    decision = "allow",
+    justification = "Simulator 向けのビルドは通常の手順。",
+    match = ["xcodebuild build -project UnreadZero.xcodeproj -scheme UnreadZero -destination 'generic/platform=iOS Simulator'"],
+)
+
+# xcrun 全体は altool / notarytool なども呼べるので、使う 2 つに絞る。
+prefix_rule(
+    pattern = ["xcrun", ["simctl", "devicectl"]],
+    decision = "allow",
+    justification = "Simulator での確認と、実機への転送・起動は通常の手順。",
+    match = ["xcrun simctl install booted UnreadZero.app", "xcrun devicectl list devices"],
+    not_match = ["xcrun altool --upload-app", "xcrun notarytool submit"],
+)
+
+# Xcode 27 では Simulator.app の代わりに DeviceHub.app（com.apple.dt.Devices）が端末の画面を表示する。
+# osascript はユーザー層で prompt なので、アプリを前面に出すときはこちらを使う。
+prefix_rule(
+    pattern = ["open", "-b", ["com.apple.dt.Xcode", "com.apple.dt.Devices"]],
+    decision = "allow",
+    justification = "確認に使うアプリを前面に出すだけ。",
+    match = ["open -b com.apple.dt.Xcode", "open -b com.apple.dt.Devices"],
+)
+
+# ----- prompt: 作業中のものを失う -----
+
+prefix_rule(
+    pattern = ["xcrun", "simctl", ["erase", "delete"]],
+    decision = "prompt",
+    justification = "Simulator の端末やデータを消す。ほかのアプリの確認環境も失われうる。",
+    match = ["xcrun simctl erase all", "xcrun simctl delete unavailable"],
+)
+
+prefix_rule(
+    pattern = ["xcrun", "devicectl", "device", "uninstall"],
+    decision = "prompt",
+    justification = "本人の iPhone からアプリと保存データを消す。",
+    match = ["xcrun devicectl device uninstall app --device X io.github.tomada1114.UnreadZero"],
+)
+
+# ----- prompt: 外部・アカウント・配布 -----
+
+prefix_rule(
+    pattern = ["xcodebuild", "-exportArchive"],
+    decision = "prompt",
+    justification = "配布用の書き出し。設定によっては App Store Connect へ送信する。",
+    match = ["xcodebuild -exportArchive -archivePath UnreadZero.xcarchive"],
+)

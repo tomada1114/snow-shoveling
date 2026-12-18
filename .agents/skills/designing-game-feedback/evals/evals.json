@@ -1,0 +1,29 @@
+[
+  {
+    "skills": [
+      "designing-game-feedback"
+    ],
+    "query": "One trace clears twelve rows, fills the trash and empties inbox 1. What should the player feel and see?",
+    "expected_behavior": [
+      "Fire a single heavy haptic for inbox zero chosen by FeedbackCue.cue(for:feel:), fold the batch and trash into its visuals, count each mail once and keep the state settled before effects."
+    ]
+  },
+  {
+    "skills": [
+      "designing-game-feedback"
+    ],
+    "query": "Swiping a single row feels laggy. Should we add a bigger particle burst when it leaves?",
+    "expected_behavior": [
+      "Put the instant change of the touched row first, name timings by Tuning.Feel fields such as rowExitDuration, and route the comparison to tuning-gameplay rather than adding effects."
+    ]
+  },
+  {
+    "skills": [
+      "designing-game-feedback"
+    ],
+    "query": "With haptics off and reduced shake and flash, can the player still tell a sweep from a normal batch?",
+    "expected_behavior": [
+      "Replace shake and flash with lasting changes in position, color or count, keep every outcome readable without sound, and mark the cue tiers as not yet settled."
+    ]
+  }
+]

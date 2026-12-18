@@ -1,0 +1,29 @@
+[
+  {
+    "skills": [
+      "implementing-gameplay"
+    ],
+    "query": "Add the first upgrade, 巻き込み: swiping a row also clears the row above and below it.",
+    "expected_behavior": [
+      "The reach lives in Tuning under the design's name and the swipe rule reads it. One command clears up to three rows, returns a rowCleared event for each, and lowers the total by exactly the mail cleared. A failing test comes first."
+    ]
+  },
+  {
+    "skills": [
+      "implementing-gameplay"
+    ],
+    "query": "Spam should split into two rows after staying on screen for 5 seconds. Where does the timer go?",
+    "expected_behavior": [
+      "The time is counted in GameState from the Duration passed to advance(by:), not from a clock or an SKAction. The split adds free space potential without raising totalRemaining, and replays identically from the same seed."
+    ]
+  },
+  {
+    "skills": [
+      "implementing-gameplay"
+    ],
+    "query": "Rename MailKind.attachment to .withAttachment and store the trash fill level in the state.",
+    "expected_behavior": [
+      "The rename is flagged as breaking existing saves and either avoided or handled by a new save version that still decodes version 1. The new stored property bumps SaveCodec.currentVersion with a new fixture; SaveFixture.version1 is not edited."
+    ]
+  }
+]

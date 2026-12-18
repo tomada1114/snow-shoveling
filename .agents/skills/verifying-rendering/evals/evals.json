@@ -1,0 +1,29 @@
+[
+  {
+    "skills": [
+      "verifying-rendering"
+    ],
+    "query": "I changed rowExitDuration to 300ms. Confirm the swipe still looks right.",
+    "expected_behavior": [
+      "The swipe scenario is run, its frame counts are adjusted if the longer exit needs them, the captured images are opened and described, and the report separates what the Mac images show from feel on a device."
+    ]
+  },
+  {
+    "skills": [
+      "verifying-rendering"
+    ],
+    "query": "A cleared row sometimes stays visible at the bottom of the list. Reproduce it.",
+    "expected_behavior": [
+      "A new scenario replays the input with a fixed seed and fails on a node or pixel assertion at a named frame before any fix, and is kept in Scenario.all afterwards."
+    ]
+  },
+  {
+    "skills": [
+      "verifying-rendering"
+    ],
+    "query": "Does the header fit on an iPhone SE and on the largest iPhone?",
+    "expected_behavior": [
+      "Stills or the layout scenario are rendered at the smallest and largest sizes with safe areas, the images are inspected, and the answer notes that real device safe areas and SwiftUI overlays are not covered."
+    ]
+  }
+]

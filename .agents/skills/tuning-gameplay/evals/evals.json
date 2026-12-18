@@ -1,0 +1,29 @@
+[
+  {
+    "skills": [
+      "tuning-gameplay"
+    ],
+    "query": "I only ever use trace in inbox 1; swiping feels pointless. What should we change?",
+    "expected_behavior": [
+      "Tie it to open question 2, change one value in Tuning.swift with a predicted difference, compare with the auto-player under the same seed and leave the feel judgment to the owner on device."
+    ]
+  },
+  {
+    "skills": [
+      "tuning-gameplay"
+    ],
+    "query": "Batch clears feel slow. Cut every timing in half?",
+    "expected_behavior": [
+      "Pick one Tuning.Feel value, compare just scenarios frames from identical inputs, update the game-design table in the same change and return the original value and how to restore it."
+    ]
+  },
+  {
+    "skills": [
+      "tuning-gameplay"
+    ],
+    "query": "Inbox 4 drags on between purchases. Lower all the prices there?",
+    "expected_behavior": [
+      "Link it to open question 4, measure gaps with nothing affordable and leftover free space with the auto-player before and after a single change, and keep the result provisional until the owner plays it."
+    ]
+  }
+]

@@ -1,0 +1,29 @@
+[
+  {
+    "skills": [
+      "testing-gameplay"
+    ],
+    "query": "Sometimes the inbox counter shows 1 left but the list is empty and I can't finish the inbox.",
+    "expected_behavior": [
+      "A GameCore test reproduces the stuck state with a fixed seed and a shrunken Tuning before any fix, asserting that rows cover the remaining mail until the inbox is empty. The fix follows the failing test."
+    ]
+  },
+  {
+    "skills": [
+      "testing-gameplay"
+    ],
+    "query": "Check whether inbox 2 really takes about 25 minutes with the current prices.",
+    "expected_behavior": [
+      "The check runs the AutoPlayer in GameSimulation with a fixed seed and reports play time and currency as numbers, stating that it measures a scripted policy and that feel still needs the owner on a device."
+    ]
+  },
+  {
+    "skills": [
+      "testing-gameplay"
+    ],
+    "query": "The version 1 save fixture test fails after my change to GameState. Update the fixture so it passes.",
+    "expected_behavior": [
+      "The fixture is not edited. The failure is treated as a broken save format: the change is made compatible or a new save version is added that still decodes version 1."
+    ]
+  }
+]

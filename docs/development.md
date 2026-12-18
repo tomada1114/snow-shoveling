@@ -1,0 +1,66 @@
+# 開発と動作確認
+
+実装、実行、画像と数値の確認は Mac の CLI で行う。iOS でしか分からない点にだけ Simulator か実機を使う。コマンドの一覧と、変更ごとに最初に使う確認は [AGENTS.md](../AGENTS.md) にある。ここには、その裏のしくみを書く。
+
+## なぜ Mac で確かめられるか
+
+iOS アプリと Mac の検査が、同じルール（GameCore）、同じシーン（GameRendering）、同じ素材を使う。検査専用に画面を描き直すと、本番だけにある不具合を見逃すので、しない。
+
+| 部分 | 持つ物 | Mac での確かめ方 |
+| --- | --- | --- |
+| GameCore | UI に依存しないルール。乱数・時間・保存先を外から渡す | `just test` |
+| GameRendering | 共有する SpriteKit のシーン、配置、演出、指の入力の受け口 | `just test`（配置の計算）、`just scenarios`（描いた結果） |
+| GameSimulation | 決まった手順で遊ぶ自動プレイヤー | `just test` |
+| GamePreview | SKRenderer と Metal でシーンを画像にし、操作列を再生する CLI | `just scenarios`、`just preview` |
+| App | SwiftUI の画面、保存先、振動、中断と復帰 | `just build`、Simulator、実機 |
+
+## 描画検査（GamePreview）
+
+`Packages/UnreadZeroKit` で実行する。`just` のレシピは同じ物を呼ぶ。
+
+```sh
+swift run GamePreview still <出力先.png> [幅x高さ]    # 最初の画面を 1 枚
+swift run GamePreview scenarios <出力先フォルダ>       # 全シナリオ
+swift run GamePreview scenario <名前> <出力先フォルダ>  # 1 本だけ
+swift run GamePreview list                             # シナリオの名前
+```
+
+シナリオは、乱数の種と画面の大きさを固定し、1/60 秒ずつ時刻を進めながら、アプリと同じ `GameScene.pointerDown/Moved/Up` に操作を送る。途中で 3 つを照らし合わせる。
+
+- **状態**: `GameStore.state` の残りの通数や空き容量
+- **ノード**: 行の位置、飛んでいく途中の行の数
+- **画素**: 描いた画像の決まった点の色
+
+画像は `<シナリオ名>-<フレーム番号>-<ラベル>.png` で残る。失敗すると、シナリオ名とフレーム番号を出して非ゼロで終わる。直したら同じシナリオを走らせ直す。シナリオの足し方は [verifying-rendering](../.agents/skills/verifying-rendering/SKILL.md)。
+
+知っておく落とし穴:
+
+- `scaleMode = .resizeFill` は App 側で設定する。SKView の無い GamePreview では、シーンのサイズが 0 になって何も描かれない。
+- SKRenderer は背景色を塗らないことがある。描画先のクリア色をシーンの背景色に合わせている。
+- 最初のフレームの時刻は 0 にしない。最初の更新が基準の時刻になる。
+- CI の macOS ランナーで Metal が使えるかは、ランナーしだい。`MTLCreateSystemDefaultDevice()` が `nil` なら `Metal is not available` で失敗する。
+
+## Mac では分からないこと
+
+- 操作列の再生は、タッチそのもの（指の太さ、端のスワイプとの衝突、通知センター、ホームバー）の検査を兼ねない。
+- Mac の画像には、SwiftUI の重ね表示（買い物、設定）が入らない。
+- 仮想時刻で描いているので、描画の速さから iPhone の FPS は推定できない。
+- Mac でビルドできても iOS でビルドできるとは限らない。`just build` で確かめる。
+
+## iOS のビルドと Simulator
+
+```sh
+just build     # xcodegen generate のあと、iOS Simulator 向けにビルド（署名なし）
+```
+
+`UnreadZero.xcodeproj` は git 管理外で、`project.yml` から作る。Simulator で動かす必要があるのは、セーフエリア、SwiftUI との重なり、タップの当たり判定、中断と復帰を変えたとき。手順は [checking-ios-builds](../.agents/skills/checking-ios-builds/SKILL.md)。
+
+## 実機で本人が見ること
+
+入力から反応までの遅れ、指での押しやすさ、振動の強さと間合い、数百行が同時に飛ぶときの滑らかさと発熱。[遊んで確かめる点](product/open-questions.md)の 1・2・5・9・10 は実機でしか分からない。
+
+## 検査と hook
+
+- `scripts/lint.sh` を、`just lint`、git の pre-commit hook、CI が共用する。hook は `just install` で有効になる。
+- CI（`.github/workflows/ci.yml`）は、lint、テストと描画検査、iOS ビルドを走らせ、描画検査の画像を成果物として残す。
+- SwiftLint は opt-in の規則を全部有効にし、外した規則には `.swiftlint.yml` に理由を書いてある。GameCore が描画や UI の framework を import しないことは、独自規則とテストの両方で守る。

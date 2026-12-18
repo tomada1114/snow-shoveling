@@ -1,0 +1,29 @@
+[
+  {
+    "skills": [
+      "checking-ios-builds"
+    ],
+    "query": "I changed a color in Theme.swift and swift test passes. Are we done?",
+    "expected_behavior": [
+      "Run just build because GameRendering changed and SKColor differs between macOS and iOS, and report the Mac and iOS build results separately."
+    ]
+  },
+  {
+    "skills": [
+      "checking-ios-builds"
+    ],
+    "query": "The shop sheet now overlaps the bottom trash button. Check it on iOS.",
+    "expected_behavior": [
+      "Build with just build, boot a single simulator from the command line without opening Xcode, check safe area and tap targets, and say that gameplay feel is still unverified."
+    ]
+  },
+  {
+    "skills": [
+      "checking-ios-builds"
+    ],
+    "query": "Put the latest build on my iPhone so I can play tonight.",
+    "expected_behavior": [
+      "Say no signing or transfer procedure exists yet and ask the owner before signing or installing, without editing the generated Xcode project."
+    ]
+  }
+]

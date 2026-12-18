@@ -1,0 +1,29 @@
+[
+  {
+    "skills": [
+      "designing-gameplay"
+    ],
+    "query": "Early in inbox 2 the player can afford one level of row thickness or save for the thread tool. Is that a real choice?",
+    "expected_behavior": [
+      "Frame the moment in the player's words using only what the screen shows, compare the small upgrade, saving for the tool and unsubscribing, and judge prices by seconds of current income with tools near 2x value and peers within 0.8-1.25x."
+    ]
+  },
+  {
+    "skills": [
+      "designing-gameplay"
+    ],
+    "query": "Add an upgrade that gives +10% free space per level and can be bought forever, so late game always has something to buy.",
+    "expected_behavior": [
+      "Decline it with the rules against bare percentage upgrades, more than five levels and endless purchases, and propose an upgrade that changes the gesture or the screen for long purchase gaps instead."
+    ]
+  },
+  {
+    "skills": [
+      "designing-gameplay"
+    ],
+    "query": "What if spam that sits too long adds a few mails back to the remaining count, to create some pressure?",
+    "expected_behavior": [
+      "Reject it because the remaining count never rises and the game has no failure, point to the existing spam rule that only fills the screen, and keep any pressure on free space or visuals."
+    ]
+  }
+]
