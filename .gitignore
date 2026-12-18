@@ -1,0 +1,15 @@
+# `xcodegen generate` で作る
+*.xcodeproj/
+
+# Swift Package Manager
+.build/
+.swiftpm/
+
+# Xcode
+DerivedData/
+*.xcresult
+xcuserdata/
+build/
+
+# OS
+.DS_Store

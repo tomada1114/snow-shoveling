@@ -1,0 +1,38 @@
+# OneMoreDig.xcodeproj はこのファイルから `xcodegen generate` で作る（git 管理外）。
+name: OneMoreDig
+options:
+  bundleIdPrefix: io.github.tomada1114
+  deploymentTarget:
+    iOS: "27.0"
+  createIntermediateGroups: true
+packages:
+  OneMoreDigKit:
+    path: Packages/OneMoreDigKit
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  OneMoreDig:
+    type: application
+    platform: iOS
+    sources: [App]
+    dependencies:
+      - package: OneMoreDigKit
+        product: GameCore
+      - package: OneMoreDigKit
+        product: GameRendering
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.tomada1114.OneMoreDig
+        GENERATE_INFOPLIST_FILE: YES
+        TARGETED_DEVICE_FAMILY: "1"
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: UIInterfaceOrientationPortrait
+        CODE_SIGN_STYLE: Automatic
+schemes:
+  OneMoreDig:
+    build:
+      targets: { OneMoreDig: all }
