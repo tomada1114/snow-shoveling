@@ -1,31 +1,31 @@
-# OneMoreDig.xcodeproj はこのファイルから `xcodegen generate` で作る（git 管理外）。
-name: OneMoreDig
+# UnreadZero.xcodeproj はこのファイルから `xcodegen generate` で作る（git 管理外）。
+name: UnreadZero
 options:
   bundleIdPrefix: io.github.tomada1114
   deploymentTarget:
     iOS: "27.0"
   createIntermediateGroups: true
 packages:
-  OneMoreDigKit:
-    path: Packages/OneMoreDigKit
+  UnreadZeroKit:
+    path: Packages/UnreadZeroKit
 settings:
   base:
     SWIFT_VERSION: "6.0"
     MARKETING_VERSION: "0.1.0"
     CURRENT_PROJECT_VERSION: "1"
 targets:
-  OneMoreDig:
+  UnreadZero:
     type: application
     platform: iOS
     sources: [App]
     dependencies:
-      - package: OneMoreDigKit
+      - package: UnreadZeroKit
         product: GameCore
-      - package: OneMoreDigKit
+      - package: UnreadZeroKit
         product: GameRendering
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: io.github.tomada1114.OneMoreDig
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.tomada1114.UnreadZero
         GENERATE_INFOPLIST_FILE: YES
         TARGETED_DEVICE_FAMILY: "1"
         INFOPLIST_KEY_UILaunchScreen_Generation: YES
@@ -33,6 +33,6 @@ targets:
         INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: UIInterfaceOrientationPortrait
         CODE_SIGN_STYLE: Automatic
 schemes:
-  OneMoreDig:
+  UnreadZero:
     build:
-      targets: { OneMoreDig: all }
+      targets: { UnreadZero: all }

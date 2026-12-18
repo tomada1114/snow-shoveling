@@ -3,7 +3,7 @@ import SpriteKit
 import SwiftUI
 
 @main
-struct OneMoreDigApp: App {
+struct UnreadZeroApp: App {
     var body: some Scene {
         WindowGroup {
             GameView()

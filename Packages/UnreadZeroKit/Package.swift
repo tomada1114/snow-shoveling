@@ -2,7 +2,7 @@
 import PackageDescription
 
 let package = Package(
-    name: "OneMoreDigKit",
+    name: "UnreadZeroKit",
     // 製品は iOS。macOS は Mac 上でのテストと描画検査（GamePreview）のために入れている。
     platforms: [.iOS(.v27), .macOS(.v27)],
     products: [

@@ -6,7 +6,7 @@ public final class GameScene: SKScene {
     public static let defaultSize = CGSize(width: 390, height: 844)
 
     private let state = GameState()
-    private let titleLabel = SKLabelNode(text: "One More Dig")
+    private let titleLabel = SKLabelNode(text: "Unread Zero")
 
     override public init(size: CGSize) {
         super.init(size: size)
