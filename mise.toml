@@ -1,0 +1,10 @@
+# 開発ツールの版を固定する（ツールのロックファイル）。"latest" は使わない。
+# 版は ios-template に揃えてある。上げるときはこのファイルを直して `mise install`。
+# Xcode 本体は mise の外: 版は .xcode-version に書く。
+[tools]
+xcodegen = "2.46.0"
+swiftlint = "0.65.1"
+swiftformat = "0.63.0"
+just = "1.58.0"
+actionlint = "1.7.12"
+shellcheck = "0.11.0"

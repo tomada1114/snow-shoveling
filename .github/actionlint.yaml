@@ -1,0 +1,7 @@
+# actionlint が内蔵する GitHub-hosted runner のラベル一覧は `xcode-27` の image
+# （GitHub の Xcode 27 runner、https://github.com/actions/runner-images/issues/14404）より古いので、
+# ここで宣言する。self-hosted ではなく GitHub-hosted のラベル。actionlint が自分で
+# 知るようになったら消す。
+self-hosted-runner:
+  labels:
+    - xcode-27

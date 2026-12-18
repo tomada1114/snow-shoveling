@@ -1,0 +1,11 @@
+# テストだけに効く追加設定。ルートの .swiftlint.yml に重ねて読まれる。
+# テスト関数の名前はバッククォートで囲んだ文章にする（例: func `GameCore imports no UI`()）。
+# - 文章は型名やモジュール名で始まることがあるので、名前は小文字で始まるべき、という
+#   identifier_name はテストでは外す。
+# - 名前の文章は折り返せないので、関数宣言の行は line_length の対象から外す。
+#   本文の行の長さはふつうに確かめる。
+disabled_rules:
+  - identifier_name
+
+line_length:
+  ignores_function_declarations: true

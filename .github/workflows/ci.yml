@@ -1,0 +1,99 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  # pull request は新しい push で前の実行を止める。main への push はコミットごとに
+  # 分けるので、続けて merge しても互いを止めず、main の先頭には必ず結果が残る。
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+defaults:
+  run:
+    # `bash` と書くと `bash --noprofile --norc -eo pipefail {0}` で走る。
+    # 書かないと `bash -e {0}` になり、`|` の前の失敗を見逃す。
+    shell: bash
+
+jobs:
+  lint:
+    name: Lint
+    # ubuntu-latest ではない: ubuntu-26.04 以降の image は libxml2.so.16 しか持たず、
+    # mise が入れる SwiftLint の Linux 版（動的リンク）は libxml2.so.2 を要る。
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: jdx/mise-action@f5be966e4a917d54244728e6a5fdcd1d93a35e6c # v5.2.6
+        with:
+          # xcodegen は macOS 専用なので、Linux で動く lint のツールだけを入れる。
+          install_args: swiftlint swiftformat actionlint shellcheck
+
+      - name: Lint (swiftformat, swiftlint, shellcheck, actionlint)
+        # `just lint` と pre-commit と同じスクリプト。mise-action がツールを PATH に
+        # 載せてあるので `mise exec` は通さない（通すと macOS 専用の xcodegen まで入れようとする）。
+        run: scripts/lint.sh
+
+  test:
+    name: Test & Preview
+    runs-on: xcode-27
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: ./.github/actions/select-xcode
+
+      - uses: jdx/mise-action@f5be966e4a917d54244728e6a5fdcd1d93a35e6c # v5.2.6
+
+      - name: Test the package
+        working-directory: Packages/UnreadZeroKit
+        run: swift test
+
+      - name: Render the preview scenarios
+        working-directory: Packages/UnreadZeroKit
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/build/preview"
+          swift run GamePreview scenarios "$GITHUB_WORKSPACE/build/preview"
+
+      - name: Upload the preview PNGs
+        # 描画が途中で落ちたときも、そこまでに書けた PNG を見られるように上げる。
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: preview-scenarios
+          path: build/preview
+          if-no-files-found: warn
+
+  build:
+    name: Build the app
+    runs-on: xcode-27
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: ./.github/actions/select-xcode
+
+      - uses: jdx/mise-action@f5be966e4a917d54244728e6a5fdcd1d93a35e6c # v5.2.6
+
+      - name: Generate the Xcode project
+        run: xcodegen generate
+
+      - name: Build for the iOS Simulator
+        run: >-
+          xcodebuild build
+          -project UnreadZero.xcodeproj
+          -scheme UnreadZero
+          -destination 'generic/platform=iOS Simulator'
+          CODE_SIGNING_ALLOWED=NO

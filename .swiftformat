@@ -1,0 +1,11 @@
+--swiftversion 6.4
+--indent 4
+--maxwidth 100
+--stripunusedargs closure-only
+--wraparguments before-first
+--wrapparameters before-first
+--extensionacl on-declarations
+--exclude .build,build
+# 4 桁以上の数字を 3 桁ごとに区切る。SwiftLint の number_separator と同じ規則なので、
+# 整形が消した区切りを lint が求める、という食い違いが起きない。
+--decimalgrouping 3,4

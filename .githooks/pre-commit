@@ -1,0 +1,46 @@
+#!/usr/bin/env bash
+# コミット前の確認。`just install`（git config core.hooksPath .githooks）で入る。
+#
+# このファイルは独自の規則を持たない。scripts/lint.sh（`just lint` と CI が走らせるのと
+# 同じもの）を呼び、何を確かめるかだけを staged の内容で絞る。だからここで通って
+# CI で落ちる、ということが起きない。
+set -euo pipefail
+
+# staged のパス。R を含めて名前を変えたファイルも拾う。
+STAGED_FILES=()
+while IFS= read -r -d '' file; do
+    STAGED_FILES+=("${file}")
+done < <(git diff --cached --name-only -z --diff-filter=ACMR)
+
+if [ ${#STAGED_FILES[@]} -eq 0 ]; then
+    exit 0
+fi
+
+# lint の設定・シェルスクリプト・workflow が変わったら、リポジトリ全体を確かめる。
+# 規則が変われば既存の Swift ファイルの結果も変わりうるので、staged の Swift だけでは足りない。
+# このときは作業ツリーを確かめる。
+NEEDS_FULL_LINT=false
+STAGED_SWIFT_FILES=()
+for file in "${STAGED_FILES[@]}"; do
+    case "${file}" in
+        .swiftlint.yml | */.swiftlint.yml | .swiftformat | mise.toml | scripts/* | .githooks/* | .github/*)
+            NEEDS_FULL_LINT=true
+            ;;
+        App/*.swift | Packages/*.swift)
+            STAGED_SWIFT_FILES+=("${file}")
+            ;;
+    esac
+done
+
+if [ "${NEEDS_FULL_LINT}" = true ]; then
+    echo "pre-commit: lint の設定かスクリプトが変わったので、リポジトリ全体を確かめる"
+    mise exec -- scripts/lint.sh
+elif [ ${#STAGED_SWIFT_FILES[@]} -gt 0 ]; then
+    # staged の中身を一時ディレクトリに書き出して確かめる。一部だけ staged にした
+    # ファイルも、作業ツリーの姿ではなくコミットされる姿で確かめられる。
+    echo "pre-commit: staged の Swift ファイル ${#STAGED_SWIFT_FILES[@]} 件を確かめる"
+    STAGED_TREE=$(mktemp -d)
+    trap 'rm -rf "${STAGED_TREE}"' EXIT
+    git checkout-index --prefix="${STAGED_TREE}/" -- "${STAGED_SWIFT_FILES[@]}"
+    mise exec -- scripts/lint.sh --staged-tree "${STAGED_TREE}"
+fi

@@ -1,0 +1,90 @@
+# 最初から strict: 警告もエラー扱い。opt-in の規則はすべて有効にし、
+# 外す規則には 1 行の理由を添える。
+strict: true
+
+opt_in_rules:
+  - all
+
+disabled_rules:
+  - todo                        # 開発中の TODO は許す
+  - file_header                 # ライセンスヘッダーは求めない
+  - explicit_type_interface     # 型推論は Swift の普通の書き方
+  - explicit_acl                # internal を既定にする。全宣言への ACL はノイズ
+  - explicit_top_level_acl      # 同上
+  - required_deinit             # 値型中心の設計
+  - prefixed_toplevel_constant  # k 接頭辞は今の書き方ではない
+  - no_grouping_extension       # 準拠ごとの extension は普通の書き方
+  - explicit_enum_raw_value     # 暗黙の raw value でよい
+  - one_declaration_per_file    # 小さな補助型は同じファイルに置いてよい
+  - contrasted_opening_brace    # Allman 波括弧は SwiftFormat の K&R と衝突する
+  - prefer_nimble               # 外部依存を入れない。Nimble はサードパーティ
+  - incompatible_concurrency_annotation  # Swift 6 だけのパッケージ。Swift 5 の利用者はいない
+  - no_magic_numbers            # 調整値・色・配置は数字そのものが中身。置き場所は Tuning / Theme / BoardLayout に決めてある
+  - type_contents_order         # 並びは読む順（公開する物、入口、補助）で決める
+  - file_types_order            # 同上
+  - sorted_enum_cases           # case は意味の順（弱い→強い、起きる順）に並べる
+  - conditional_returns_on_newline  # 1 行の guard / if return は SwiftFormat が保つ書き方
+  - discouraged_default_parameter   # 既定値つきの引数は普通に使う（Tuning = .starting など）
+  - extension_access_modifier   # public は宣言ごとに書く（SwiftFormat の --extensionacl on-declarations）
+  - prefer_self_in_static_references  # 型名で書いたほうが読みやすい所がある
+  - multiline_arguments         # 折り返しは SwiftFormat に任せる
+  - multiline_call_arguments    # 同上
+  - multiline_parameters        # 同上
+  - multiline_function_chains   # 同上
+  - vertical_whitespace_between_cases  # 短い switch は詰めて書く
+  - switch_case_on_newline      # 同上
+  - attributes                  # 属性の位置は SwiftFormat が決める（`@Test func` は 1 行に書く）
+  - file_name                   # 1 ファイルに関連する型や suite を複数置く
+  - no_empty_block              # 既定値だけの `public init() {}` を普通に書く
+  - closure_body_length         # 描画シナリオは 1 本を上から下へ読める形で書く
+
+# SwiftFormat は複数行のリテラルに末尾カンマを入れる（Swift 6.1 以降の書き方）。それに合わせる。
+trailing_comma:
+  mandatory_comma: true
+
+included:
+  - App
+  - Packages/UnreadZeroKit
+
+excluded:
+  - .build
+  - "**/.build"
+  - build
+  - UnreadZero.xcodeproj
+
+custom_rules:
+  # GameCore はゲームの規則と状態だけを持ち、描画・UI・音・触覚の framework を知らない。
+  # そうしておくと規則を Mac 上の `swift test` だけで速く確かめられ、描画は
+  # GameRendering、画面は App に閉じる。
+  # 行頭アンカー ^\s* があるので `// import …` のコメントには当たらない。match_kinds で
+  # 種類を絞ると `@preconcurrency import …` のような属性付き import を取りこぼすので付けない。
+  # included はファイルの絶対パスへの部分一致なので、pre-commit が一時ディレクトリへ
+  # 書き出した staged の木（scripts/lint.sh --staged-tree）にも同じように効く。
+  no_ui_import_in_core:
+    included: 'Packages/UnreadZeroKit/Sources/GameCore/.+\.swift$'
+    regex: '^\s*(@[\w()]+\s+)*import\s+((typealias|struct|class|enum|protocol|let|var|func)\s+)?(SpriteKit|SwiftUI|UIKit|AppKit|Cocoa|Metal|GameplayKit|CoreGraphics|QuartzCore|AVFoundation|CoreHaptics)\b'
+    message: "GameCore は描画・UI・音・触覚の framework（SpriteKit, SwiftUI, UIKit, AppKit, Cocoa, Metal, GameplayKit, CoreGraphics, QuartzCore, AVFoundation, CoreHaptics）を import しない。必要な処理は GameRendering か App に置く。"
+    severity: error
+
+  # GameRendering は SpriteKit の描画だけを持ち、SwiftUI の画面は App が持つ。
+  # GamePreview（Mac の CLI）が GameRendering を SwiftUI なしで描けるようにするため。
+  no_swiftui_in_rendering:
+    included: 'Packages/UnreadZeroKit/Sources/GameRendering/.+\.swift$'
+    regex: '^\s*(@[\w()]+\s+)*import\s+((typealias|struct|class|enum|protocol|let|var|func)\s+)?SwiftUI\b'
+    message: "GameRendering は SwiftUI を import しない。SwiftUI の画面は App に置く。"
+    severity: error
+
+  # 出荷するコードは stdout に書かない。ホーム画面から起動したアプリの stdout は
+  # どこにも出ない。ログが要るなら os.Logger を使う。
+  # GamePreview は Mac の CLI で、stdout に結果を書くのが仕事なので対象外。テストも対象外。
+  # match_kinds: [identifier] で、コメントや文字列の中の `print(` は数えない。
+  # 名前の前の [^\w.] で `blueprint(` やメンバー呼び出しの `.print()` は数えない。
+  # (?<!func ) で `print` という名前のメソッド宣言は数えない。
+  no_print_in_sources:
+    included: '(^|/)(App/[^/]+|Packages/UnreadZeroKit/Sources/(GameCore|GameRendering)/.+)\.swift$'
+    excluded: '(^|/)[A-Za-z0-9]*Tests/'
+    regex: '(^|[^\w.])(?<!func )(print|debugPrint|NSLog)\s*\('
+    match_kinds:
+      - identifier
+    message: "App・GameCore・GameRendering は print / debugPrint / NSLog で stdout に書かない。ログが要るなら os.Logger を使う。"
+    severity: error

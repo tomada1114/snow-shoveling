@@ -11,5 +11,9 @@ DerivedData/
 xcuserdata/
 build/
 
+# mise: 手元だけの上書き設定
+mise.local.toml
+.mise.local.toml
+
 # OS
 .DS_Store
