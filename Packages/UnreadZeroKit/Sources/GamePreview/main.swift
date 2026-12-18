@@ -1,83 +1,98 @@
-// GameScene を Simulator なしで描画し、PNG に保存する。
-// 使い方: swift run GamePreview <出力先.png>
+// 共有シーンを Simulator なしで描画し、操作列を再生して検査する。
+//
+//   swift run GamePreview still <出力先.png> [幅x高さ]   最初の画面を 1 枚描く
+//   swift run GamePreview scenarios <出力先フォルダ>      全シナリオを走らせる
+//   swift run GamePreview scenario <名前> <出力先フォルダ> 1 本だけ走らせる
+//   swift run GamePreview list                            シナリオの名前を出す
+//
+// 失敗したら、シナリオ名とフレーム番号を標準エラーに出して非ゼロで終わる。
 import Foundation
 import GameRendering
-import ImageIO
-import Metal
-import SpriteKit
-import UniformTypeIdentifiers
 
 func fail(_ message: String) -> Never {
     FileHandle.standardError.write(Data("error: \(message)\n".utf8))
     exit(1)
 }
 
-guard CommandLine.arguments.count == 2 else { fail("usage: GamePreview <output.png>") }
-let output = URL(fileURLWithPath: CommandLine.arguments[1])
+let usage = "usage: GamePreview still <output.png> [WxH] | scenarios <dir> | scenario <name> <dir> | list"
 
-guard let device = MTLCreateSystemDefaultDevice(), let queue = device.makeCommandQueue() else {
-    fail("Metal is not available")
+func outputDirectory(_ path: String) -> URL {
+    let url = URL(fileURLWithPath: path, isDirectory: true)
+    do {
+        try FileManager.default.createDirectory(at: url, withIntermediateDirectories: true)
+    } catch {
+        fail("could not create \(path)")
+    }
+    return url
 }
 
-let size = GameScene.defaultSize
-let width = Int(size.width)
-let height = Int(size.height)
-let bytesPerRow = width * 4
-
-let descriptor = MTLTextureDescriptor.texture2DDescriptor(
-    pixelFormat: .bgra8Unorm, width: width, height: height, mipmapped: false
-)
-descriptor.usage = [.renderTarget, .shaderRead]
-descriptor.storageMode = .shared
-guard let texture = device.makeTexture(descriptor: descriptor),
-      let commandBuffer = queue.makeCommandBuffer()
-else { fail("could not create Metal resources") }
-
-let pass = MTLRenderPassDescriptor()
-pass.colorAttachments[0].texture = texture
-pass.colorAttachments[0].loadAction = .clear
-pass.colorAttachments[0].storeAction = .store
-
-let scene = GameScene(size: size)
-// SKRenderer は背景色を塗らないことがあるため、クリア色をシーンに合わせる。
-if let background = scene.backgroundColor.usingColorSpace(.sRGB) {
-    pass.colorAttachments[0].clearColor = MTLClearColor(
-        red: background.redComponent, green: background.greenComponent,
-        blue: background.blueComponent, alpha: 1
-    )
+/// シナリオを順に走らせ、失敗した数を返す。
+@MainActor
+func run(_ scenarios: [Scenario], into directory: URL) -> Int {
+    var failures = 0
+    for scenario in scenarios {
+        do {
+            try scenario.run(directory)
+            print("PASS \(scenario.name)")
+        } catch {
+            failures += 1
+            FileHandle.standardError.write(Data("FAIL \(scenario.name): \(error)\n".utf8))
+        }
+    }
+    return failures
 }
 
-let renderer = SKRenderer(device: device)
-renderer.scene = scene
-renderer.update(atTime: 0)
-renderer.render(
-    withViewport: CGRect(origin: .zero, size: size),
-    commandBuffer: commandBuffer,
-    renderPassDescriptor: pass
-)
-commandBuffer.commit()
-commandBuffer.waitUntilCompleted()
-guard commandBuffer.status == .completed else { fail("rendering failed") }
+/// `幅x高さ` を読む。省かれていれば既定の大きさ。
+func stillSize(_ text: String?) -> CGSize {
+    guard let text else { return GameScene.defaultSize }
+    let parts = text.split(separator: "x").compactMap { Double($0) }
+    guard parts.count == 2, parts[0] > 0, parts[1] > 0 else { fail(usage) }
+    return CGSize(width: parts[0], height: parts[1])
+}
 
-var pixels = [UInt8](repeating: 0, count: bytesPerRow * height)
-texture.getBytes(
-    &pixels, bytesPerRow: bytesPerRow,
-    from: MTLRegionMake2D(0, 0, width, height), mipmapLevel: 0
-)
+let arguments = Array(CommandLine.arguments.dropFirst())
 
-let bitmapInfo: CGBitmapInfo = [
-    .byteOrder32Little, CGBitmapInfo(rawValue: CGImageAlphaInfo.premultipliedFirst.rawValue),
-]
-guard let provider = CGDataProvider(data: Data(pixels) as CFData),
-      let image = CGImage(
-          width: width, height: height, bitsPerComponent: 8, bitsPerPixel: 32,
-          bytesPerRow: bytesPerRow, space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: bitmapInfo,
-          provider: provider, decode: nil, shouldInterpolate: false, intent: .defaultIntent
-      ),
-      let destination = CGImageDestinationCreateWithURL(
-          output as CFURL, UTType.png.identifier as CFString, 1, nil
-      )
-else { fail("could not create the image") }
-CGImageDestinationAddImage(destination, image, nil)
-guard CGImageDestinationFinalize(destination) else { fail("could not write \(output.path)") }
-print(output.path)
+switch arguments.first {
+case "still" where arguments.count == 2 || arguments.count == 3:
+    let size = stillSize(arguments.count == 3 ? arguments[2] : nil)
+    let output = URL(fileURLWithPath: arguments[1])
+
+    do {
+        let stage = try Stage(
+            name: "still",
+            outputDirectory: output.deletingLastPathComponent(),
+            size: size,
+        )
+        stage.advance()
+        try FileManager.default.createDirectory(
+            at: output.deletingLastPathComponent(), withIntermediateDirectories: true,
+        )
+        try stage.render().writePNG(to: output)
+        print(output.path)
+    } catch {
+        fail("\(error)")
+    }
+
+case "scenarios" where arguments.count == 2:
+    let failures = run(Scenario.all, into: outputDirectory(arguments[1]))
+
+    if failures > 0 {
+        fail("\(failures) scenario(s) failed")
+    }
+
+case "scenario" where arguments.count == 3:
+    guard let scenario = Scenario.all.first(where: { $0.name == arguments[1] }) else {
+        fail("no scenario named \(arguments[1])")
+    }
+    if run([scenario], into: outputDirectory(arguments[2])) > 0 {
+        fail("\(scenario.name) failed")
+    }
+
+case "list" where arguments.count == 1:
+    for scenario in Scenario.all {
+        print(scenario.name)
+    }
+
+default:
+    fail(usage)
+}
