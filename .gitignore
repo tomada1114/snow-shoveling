@@ -15,5 +15,8 @@ build/
 mise.local.toml
 .mise.local.toml
 
+# 手元だけで持つ作業チケット（GitHub Issue の代わり）
+.local-tickets/
+
 # OS
 .DS_Store
