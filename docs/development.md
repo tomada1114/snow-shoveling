@@ -16,7 +16,7 @@ iOS アプリと Mac の検査が、同じルール（GameCore）、同じシー
 
 ## 描画検査（GamePreview）
 
-`Packages/UnreadZeroKit` で実行する。`just` のレシピは同じ物を呼ぶ。
+`Packages/YukikakiKit` で実行する。`just` のレシピは同じ物を呼ぶ。
 
 ```sh
 swift run GamePreview still <出力先.png> [幅x高さ]    # 最初の画面を 1 枚
@@ -27,8 +27,8 @@ swift run GamePreview list                             # シナリオの名前
 
 シナリオは、乱数の種と画面の大きさを固定し、1/60 秒ずつ時刻を進めながら、アプリと同じ `GameScene.pointerDown/Moved/Up` に操作を送る。途中で 3 つを照らし合わせる。
 
-- **状態**: `GameStore.state` の残りの通数や空き容量
-- **ノード**: 行の位置、飛んでいく途中の行の数
+- **状態**: `GameStore.state` の残りの重さや円
+- **ノード**: 道具の位置、飛んでいく途中の雪の数
 - **画素**: 描いた画像の決まった点の色
 
 画像は `<シナリオ名>-<フレーム番号>-<ラベル>.png` で残る。失敗すると、シナリオ名とフレーム番号を出して非ゼロで終わる。直したら同じシナリオを走らせ直す。シナリオの足し方は [verifying-rendering](../.agents/skills/verifying-rendering/SKILL.md)。
@@ -43,7 +43,7 @@ swift run GamePreview list                             # シナリオの名前
 ## Mac では分からないこと
 
 - 操作列の再生は、タッチそのもの（指の太さ、端のスワイプとの衝突、通知センター、ホームバー）の検査を兼ねない。
-- Mac の画像には、SwiftUI の重ね表示（買い物、設定）が入らない。
+- Mac の画像には、SwiftUI の重ね表示（お店、地図、設定）が入らない。
 - 仮想時刻で描いているので、描画の速さから iPhone の FPS は推定できない。
 - Mac でビルドできても iOS でビルドできるとは限らない。`just build` で確かめる。
 
@@ -53,11 +53,11 @@ swift run GamePreview list                             # シナリオの名前
 just build     # xcodegen generate のあと、iOS Simulator 向けにビルド（署名なし）
 ```
 
-`UnreadZero.xcodeproj` は git 管理外で、`project.yml` から作る。Simulator で動かす必要があるのは、セーフエリア、SwiftUI との重なり、タップの当たり判定、中断と復帰を変えたとき。手順は [checking-ios-builds](../.agents/skills/checking-ios-builds/SKILL.md)。
+`HaruMadeYukikaki.xcodeproj` は git 管理外で、`project.yml` から作る。Simulator で動かす必要があるのは、セーフエリア、SwiftUI との重なり、タップの当たり判定、中断と復帰を変えたとき。手順は [checking-ios-builds](../.agents/skills/checking-ios-builds/SKILL.md)。
 
 ## 実機で本人が見ること
 
-入力から反応までの遅れ、指での押しやすさ、振動の強さと間合い、数百行が同時に飛ぶときの滑らかさと発熱。[遊んで確かめる点](product/open-questions.md)の 1・2・5・9・10 は実機でしか分からない。
+入力から反応までの遅れ、指での押しやすさ、振動の強さと間合い、雪の絵を書き換えながら投げるときの滑らかさと発熱。[遊んで確かめる点](product/open-questions.md)の 1・4・5・8・9・10 は実機でしか分からない。
 
 ## 検査と hook
 

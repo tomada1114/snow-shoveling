@@ -61,7 +61,7 @@ if [ -n "${STAGED_TREE}" ]; then
     # .swiftlint.yml の included / excluded は設定ファイルの置き場所からの相対パスなので、
     # 設定を書き出した木の根に写し、その中で走らせる。こうするとリポジトリ全体のときと
     # 同じ範囲・同じ規則で、コミットされる内容そのものを確かめられる。
-    # 下の階層に置いた追加設定（例: Packages/UnreadZeroKit/Tests/.swiftlint.yml）も同じ場所に写す。
+    # 下の階層に置いた追加設定（例: Packages/YukikakiKit/Tests/.swiftlint.yml）も同じ場所に写す。
     cp "${REPO_ROOT}/.swiftformat" "${REPO_ROOT}/.swiftlint.yml" "${STAGED_TREE}/"
     while IFS= read -r -d '' nested; do
         mkdir -p "${STAGED_TREE}/$(dirname "${nested}")"

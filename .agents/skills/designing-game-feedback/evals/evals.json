@@ -3,36 +3,36 @@
     "skills": [
       "designing-game-feedback"
     ],
-    "query": "One trace clears twelve rows, fills the trash and empties inbox 1. What should the player feel and see?",
+    "query": "One throw earns a bonus, uncovers the lost glove and clears the front porch. What should the player feel and see?",
     "expected_behavior": [
-      "Fire a single heavy haptic for inbox zero chosen by FeedbackCue.cue(for:feel:), fold the batch and trash into its visuals, count each mail once and keep the state settled before effects."
+      "Fire a single heavy haptic for the cleared place chosen by GameCore as a FeedbackCue, fold the bonus and the find into its visuals, count the snow once and keep the state settled before effects."
     ]
   },
   {
     "skills": [
       "designing-game-feedback"
     ],
-    "query": "Swiping a single row feels laggy. Should we add a bigger particle burst when it leaves?",
+    "query": "Scooping feels laggy. Should we add a bigger particle burst when the snow flies?",
     "expected_behavior": [
-      "Put the instant change of the touched row first, name timings by Tuning.Feel fields such as rowExitDuration, and route the comparison to tuning-gameplay rather than adding effects."
+      "Put the instant change of the touched snow first, name timings by the design's feel table such as throwDuration, and route the comparison to tuning-gameplay rather than adding effects."
     ]
   },
   {
     "skills": [
       "designing-game-feedback"
     ],
-    "query": "With haptics off and reduced shake and flash, can the player still tell a sweep from a normal batch?",
+    "query": "With haptics off and reduced shake and flash, can the player still tell a bonus throw from a normal one?",
     "expected_behavior": [
-      "Replace shake and flash with lasting changes in position, color or count, keep every outcome readable without sound, and mark the cue tiers as not yet settled."
+      "Replace shake and flash with lasting changes in position, color or number, keep every outcome readable without sound, and mark the cue tiers as not yet settled."
     ]
   },
   {
     "skills": [
       "designing-game-feedback"
     ],
-    "query": "Make clearing feel more rewarding: confetti and a fanfare on every batch, plus a daily streak bonus.",
+    "query": "Make throwing feel more rewarding: confetti and a fanfare on every throw, plus a daily streak bonus.",
     "expected_behavior": [
-      "List the events with how often each happens and size responses by rarity, keeping inbox zero the largest and aggregating at high clear rates instead of celebrating every batch. Leave the daily streak out because the design rules out return pressure, and present the tiers as a draft for the owner."
+      "List the events with how often each happens and size responses by rarity, keeping spring the largest instead of celebrating every throw. Leave the daily streak out because the design rules out return pressure, and present the tiers as a draft for the owner."
     ]
   }
 ]

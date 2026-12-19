@@ -7,7 +7,7 @@ let strictSettings: [SwiftSetting] = [
 ]
 
 let package = Package(
-    name: "UnreadZeroKit",
+    name: "YukikakiKit",
     // 製品は iOS。macOS は Mac 上でのテストと描画検査（GamePreview）のために入れている。
     platforms: [.iOS(.v27), .macOS(.v27)],
     products: [

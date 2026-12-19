@@ -3,27 +3,27 @@
     "skills": [
       "implementing-gameplay"
     ],
-    "query": "Add the first upgrade, 巻き込み: swiping a row also clears the row above and below it.",
+    "query": "Add the rule that a throw of 1.5 times the starting load pays 1.1 times the money.",
     "expected_behavior": [
-      "The reach lives in Tuning under the design's name and the swipe rule reads it. One command clears up to three rows, returns a rowCleared event for each, and lowers the total by exactly the mail cleared. A failing test comes first."
+      "The thresholds and multipliers live in Tuning under the design's names and the throw rule reads them. The bonus changes money only and the remaining weight drops by exactly the snow thrown. A failing test at and just below the boundary comes first."
     ]
   },
   {
     "skills": [
       "implementing-gameplay"
     ],
-    "query": "Spam should split into two rows after staying on screen for 5 seconds. Where does the timer go?",
+    "query": "Play time should stop while the shop is open. Where does the timer go?",
     "expected_behavior": [
-      "The time is counted in GameState from the Duration passed to advance(by:), not from a clock or an SKAction. The split adds free space potential without raising totalRemaining, and replays identically from the same seed."
+      "Time is counted in GameState from the Duration passed to advance(by:), not from a clock or an SKAction, and the App stops passing time while the panel is open. The same seed and commands replay identically."
     ]
   },
   {
     "skills": [
       "implementing-gameplay"
     ],
-    "query": "Rename MailKind.attachment to .withAttachment and store the trash fill level in the state.",
+    "query": "Rename the raw value of the shovel in the tool enum and store the biggest throw in the state.",
     "expected_behavior": [
-      "The rename is flagged as breaking existing saves and either avoided or handled by a new save version that still decodes version 1. The new stored property bumps SaveCodec.currentVersion with a new fixture; SaveFixture.version1 is not edited."
+      "The rename is flagged as breaking existing saves and avoided or handled by a new save version that still decodes the old one. The new stored property bumps SaveCodec.currentVersion with a new fixture; existing SaveFixture strings are not edited."
     ]
   }
 ]

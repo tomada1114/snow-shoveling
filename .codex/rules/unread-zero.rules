@@ -15,7 +15,7 @@ prefix_rule(
     pattern = ["xcodebuild"],
     decision = "allow",
     justification = "Simulator 向けのビルドは通常の手順。",
-    match = ["xcodebuild build -project UnreadZero.xcodeproj -scheme UnreadZero -destination 'generic/platform=iOS Simulator'"],
+    match = ["xcodebuild build -project HaruMadeYukikaki.xcodeproj -scheme HaruMadeYukikaki -destination 'generic/platform=iOS Simulator'"],
 )
 
 # xcrun 全体は altool / notarytool なども呼べるので、使う 2 つに絞る。
@@ -23,7 +23,7 @@ prefix_rule(
     pattern = ["xcrun", ["simctl", "devicectl"]],
     decision = "allow",
     justification = "Simulator での確認と、実機への転送・起動は通常の手順。",
-    match = ["xcrun simctl install booted UnreadZero.app", "xcrun devicectl list devices"],
+    match = ["xcrun simctl install booted HaruMadeYukikaki.app", "xcrun devicectl list devices"],
     not_match = ["xcrun altool --upload-app", "xcrun notarytool submit"],
 )
 
@@ -49,7 +49,7 @@ prefix_rule(
     pattern = ["xcrun", "devicectl", "device", "uninstall"],
     decision = "prompt",
     justification = "本人の iPhone からアプリと保存データを消す。",
-    match = ["xcrun devicectl device uninstall app --device X io.github.tomada1114.UnreadZero"],
+    match = ["xcrun devicectl device uninstall app --device X io.github.tomada1114.HaruMadeYukikaki"],
 )
 
 # ----- prompt: 外部・アカウント・配布 -----
@@ -58,5 +58,5 @@ prefix_rule(
     pattern = ["xcodebuild", "-exportArchive"],
     decision = "prompt",
     justification = "配布用の書き出し。設定によっては App Store Connect へ送信する。",
-    match = ["xcodebuild -exportArchive -archivePath UnreadZero.xcarchive"],
+    match = ["xcodebuild -exportArchive -archivePath HaruMadeYukikaki.xcarchive"],
 )

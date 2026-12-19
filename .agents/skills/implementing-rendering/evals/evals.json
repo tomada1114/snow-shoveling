@@ -12,16 +12,16 @@
     "skills": [
       "implementing-rendering"
     ],
-    "query": "なぞる (drag vertically to select rows, release to clear them all) needs touch handling.",
+    "query": "Scooping (drag to load snow, release to throw it) needs touch handling.",
     "expected_behavior": [
-      "Input arrives through the pointer methods in scene coordinates, selected rows change appearance immediately, and release sends one Command with the row IDs. Any distance or timing threshold is a tested function in GameCore reading Tuning. A scenario replays the gesture."
+      "Input arrives through the pointer methods in scene coordinates, the snow under the thumb changes immediately, and Commands carry no screen coordinates. Any threshold is a tested function in GameCore reading Tuning. A scenario replays the gesture."
     ]
   },
   {
     "skills": [
       "implementing-rendering"
     ],
-    "query": "After loading a save the list shows rows from the previous game for a moment. Fix it.",
+    "query": "After loading a save the screen shows snow from the previous game for a moment. Fix it.",
     "expected_behavior": [
       "The fix makes the scene lay out from store.state without relying on events, reusing or retiring stale nodes, and a scenario or test covers a state swapped without events."
     ]

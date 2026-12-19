@@ -5,7 +5,7 @@ import SwiftUI
 /// アプリの組み立て。保存先、乱数の種、音と振動といった端末に依存する物をここで選び、
 /// `GameStore` と `GameScene` に渡す。ルールも演出もここには書かない。
 @main
-struct UnreadZeroApp: App {
+struct HaruMadeYukikakiApp: App {
     @Environment(\.scenePhase) private var scenePhase
     @State private var session: GameSession
 

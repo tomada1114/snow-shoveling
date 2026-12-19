@@ -12,7 +12,7 @@
     "skills": [
       "checking-ios-builds"
     ],
-    "query": "The shop sheet now overlaps the bottom trash button. Check it on iOS.",
+    "query": "The shop sheet now overlaps the tool shelf at the bottom. Check it on iOS.",
     "expected_behavior": [
       "Build with just build, boot a single simulator from the command line without opening Xcode, check safe area and tap targets, and say that gameplay feel is still unverified."
     ]

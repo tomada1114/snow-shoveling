@@ -1,20 +1,20 @@
 ---
 name: tuning-gameplay
-description: Turn the owner's playtest impressions of feel, pacing or prices into one small, reversible comparison. Use when the game works but a swipe feels off, an inbox drags, an upgrade is never or always bought, or an open question from playtesting needs an answer.
+description: Turn the owner's playtest impressions of feel, pacing or prices into one small, reversible comparison. Use when the game works but a throw feels off, a place drags, an upgrade is never or always bought, or an open question from playtesting needs an answer.
 ---
 
 # Tune one thing at a time
 
 Locate the moment the owner described and link it to the numbered item in
 [open questions](../../../docs/product/open-questions.md) it would answer,
-for example item 2 when the trace gesture crowds out the others, or item 4
-when late purchases feel far apart. A rule that misfired is a bug: reproduce
+for example item 4 when a full load interrupts the fun, or item 7 when the
+same upgrade always comes first. A rule that misfired is a bug: reproduce
 it with [testing-gameplay](../testing-gameplay/SKILL.md) before tuning around it.
 
 Change one value and predict the observable difference first, such as "with
-a shorter `batchHoldBeforeExit` the owner can still tell which rows were
-selected". Every value lives in
-[Tuning.swift](../../../Packages/UnreadZeroKit/Sources/GameCore/Tuning/Tuning.swift);
+a shorter `throwDuration` the owner can still tell a big throw from a small
+one". Every value lives in
+[Tuning.swift](../../../Packages/YukikakiKit/Sources/GameCore/Tuning/Tuning.swift);
 update the matching table in the [game design](../../../docs/product/game-design.md)
 in the same change, because the two must never disagree.
 
@@ -23,7 +23,7 @@ in the same change, because the two must never disagree.
 Hold the seed, screen size and input sequence fixed. For timing and effects,
 compare frames from `just scenarios` with identical inputs. For pace and
 economy, run the GameSimulation auto-player on both values and compare play
-time, gaps with nothing affordable and leftover free space. The auto-player
+time, gaps with nothing affordable and leftover money. The auto-player
 can expose a dominant option or a dead stretch; only the owner playing on an
 iPhone can say whether the change feels better.
 

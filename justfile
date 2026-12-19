@@ -3,7 +3,7 @@
 # そのまま打てば同じことができる。
 
 # パッケージの場所。test・preview・scenarios はここで走らせる。
-kit := "Packages/UnreadZeroKit"
+kit := "Packages/YukikakiKit"
 
 # レシピの一覧を出す
 default:
@@ -15,7 +15,7 @@ install:
     git config core.hooksPath .githooks
     just generate
 
-# project.yml から UnreadZero.xcodeproj を作り直す
+# project.yml から HaruMadeYukikaki.xcodeproj を作り直す
 generate:
     mise exec -- xcodegen generate
 
@@ -47,11 +47,11 @@ scenarios OUT="build/preview":
 
 # アプリを iOS Simulator 向けにビルドする（署名なし。特定の端末は要らない）
 build: generate
-    xcodebuild build -project UnreadZero.xcodeproj -scheme UnreadZero -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO
+    xcodebuild build -project HaruMadeYukikaki.xcodeproj -scheme HaruMadeYukikaki -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO
 
 # 変更を出す前の確認: lint、test、scenarios、build を順に
 check: lint test scenarios build
 
 # ビルドの生成物と、生成した Xcode プロジェクトを消す
 clean:
-    rm -rf .build {{kit}}/.build build DerivedData UnreadZero.xcodeproj
+    rm -rf .build {{kit}}/.build build DerivedData HaruMadeYukikaki.xcodeproj
