@@ -21,12 +21,15 @@ struct SwipeGestureTests {
     @Test func `one cleared row is a light tap, ten are medium, an emptied inbox is heavy`() {
         let row = Row(id: 0, kind: .plain, mailCount: 1)
         let cleared = GameEvent.rowCleared(row: row, index: 0, freeSpaceGainedKB: 1)
+        let nine = GameEvent.batchCleared(rowCount: 9, mailCount: 9, freeSpaceGainedKB: 9)
+        let ten = GameEvent.batchCleared(rowCount: 10, mailCount: 10, freeSpaceGainedKB: 10)
 
         #expect(FeedbackCue.cue(for: [], feel: feel) == nil)
         #expect(FeedbackCue.cue(for: [.rowAppeared(row: row, index: 0)], feel: feel) == nil)
         #expect(FeedbackCue.cue(for: [cleared], feel: feel) == .light)
-        #expect(FeedbackCue.cue(for: Array(repeating: cleared, count: 9), feel: feel) == .light)
-        #expect(FeedbackCue.cue(for: Array(repeating: cleared, count: 10), feel: feel) == .medium)
+        // 行の数はまとめの数で見る。盤の外で消えた行には `rowCleared` が無い。
+        #expect(FeedbackCue.cue(for: [cleared, cleared, nine], feel: feel) == .light)
+        #expect(FeedbackCue.cue(for: [cleared, cleared, ten], feel: feel) == .medium)
         #expect(FeedbackCue.cue(for: [cleared, .inboxEmptied(index: 0)], feel: feel) == .heavy)
     }
 }

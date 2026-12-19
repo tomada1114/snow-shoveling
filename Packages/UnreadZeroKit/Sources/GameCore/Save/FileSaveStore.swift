@@ -28,4 +28,13 @@ public struct FileSaveStore: SaveStoring {
             throw .unwritable
         }
     }
+
+    public func erase() throws(SaveError) {
+        guard FileManager.default.fileExists(atPath: fileURL.path) else { return }
+        do {
+            try FileManager.default.removeItem(at: fileURL)
+        } catch {
+            throw .unwritable
+        }
+    }
 }

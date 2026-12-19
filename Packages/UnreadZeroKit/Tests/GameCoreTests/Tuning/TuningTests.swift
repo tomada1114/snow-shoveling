@@ -22,4 +22,14 @@ struct TuningTests {
         #expect(Duration.milliseconds(120).seconds == 0.12)
         #expect(Duration.seconds(2).seconds == 2)
     }
+
+    @Test func `rows of a batch leave one after another, all within the limit`() {
+        let feel = Tuning.Feel()
+
+        #expect(feel.exitStagger(at: 0, of: 1) == .zero)
+        #expect(feel.exitStagger(at: 0, of: 10) == .zero)
+        #expect(feel.exitStagger(at: 9, of: 10) == .milliseconds(108))
+        #expect(feel.exitStagger(at: 99, of: 100) <= .milliseconds(250))
+        #expect(feel.exitStagger(at: 99, of: 100) > .milliseconds(249))
+    }
 }

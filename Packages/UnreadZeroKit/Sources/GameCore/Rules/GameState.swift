@@ -5,20 +5,36 @@
 /// 残りの通数と、画面の近くにある行だけを持つ。
 public struct GameState: Codable, Equatable, Sendable {
     /// 今の受信箱の番号（0 始まり）。
-    public private(set) var inboxIndex: Int
-    /// 今の受信箱の残り未読。`rows` にある分も含む。
-    public private(set) var inboxRemaining: Int
+    public internal(set) var inboxIndex: Int
+    /// 今の受信箱の残り未読。`rows` にある分も含み、新着は含まない。
+    public internal(set) var inboxRemaining: Int
     /// 全体の残り未読。増えることはない。
-    public private(set) var totalRemaining: Int
+    public internal(set) var totalRemaining: Int
     /// 空き容量（通貨）。
-    public private(set) var freeSpaceKB: Int
+    public internal(set) var freeSpaceKB: Int
     /// 上から順に並んだ行。
-    public private(set) var rows: [Row]
+    public internal(set) var rows: [Row]
     /// 遊んだ時間。`advance(by:)` で渡された分だけ進み、時計は読まない。
-    public private(set) var playTime: Duration
+    public internal(set) var playTime: Duration
+    /// 消した通数の累計。新着も含む。
+    public internal(set) var clearedMailCount = 0
+    /// 一番大きかったまとめ消しの通数。
+    public internal(set) var largestBatchMailCount = 0
+    /// ゴミ箱の中身。
+    public internal(set) var trashKB = 0
+    /// 持っている特典。受け取った順。
+    public internal(set) var perks: [Perk] = []
+    /// 選ぶのを待っている特典の候補。無ければ空。
+    public internal(set) var perkOffer: [Perk] = []
 
-    private var generator: SeededGenerator
-    private var nextRowID: Int
+    var levels: [Upgrade: Int] = [:]
+    /// 配信停止した差出人。止めた順。
+    var stoppedSenders: [Sender] = []
+    var rateMeter = RateMeter()
+    /// 次に流れてくる行のうち、金にすると決まっている数。
+    var pendingGoldRows = 0
+    var generator: SeededGenerator
+    var nextRowID: Int
 
     /// 新しい一局を始める。
     public init(seed: UInt64, tuning: Tuning) {
@@ -33,6 +49,18 @@ public struct GameState: Codable, Equatable, Sendable {
         _ = refillRows(tuning: tuning)
     }
 
+    /// 版 1 のセーブデータから続ける。版 1 に無かった物は、何も持っていない所から始める。
+    init(_ old: SavedStateV1) {
+        inboxIndex = old.inboxIndex
+        inboxRemaining = old.inboxRemaining
+        totalRemaining = old.totalRemaining
+        freeSpaceKB = old.freeSpaceKB
+        rows = old.rows.map { Row(id: $0.id, kind: $0.kind, mailCount: $0.mailCount) }
+        playTime = old.playTime
+        generator = old.generator
+        nextRowID = old.nextRowID
+    }
+
     /// 全部の受信箱が 0 件になったか。
     public var isCompleted: Bool {
         totalRemaining == 0
@@ -42,15 +70,16 @@ public struct GameState: Codable, Equatable, Sendable {
 // MARK: - 状態を変える 2 つの入口
 
 extension GameState {
-    /// 操作を 1 つ受ける。受け付けなかった操作（もう無い行、終わったあとの入力）は
-    /// 何も変えず、空の配列を返す。
+    /// 操作を 1 つ受ける。受け付けなかった操作（もう無い行、足りない買い物、終わったあとの
+    /// 入力）は何も変えず、空の配列を返す。
     public mutating func apply(_ command: Command, tuning: Tuning) -> [GameEvent] {
-        switch command {
-        case let .swipe(rowID):
-            guard let index = rows.firstIndex(where: { $0.id == rowID }) else { return [] }
-            var events = [clearRow(at: index, tuning: tuning)]
-            events += settle(tuning: tuning)
-            return events
+        guard !isCompleted else { return [] }
+        return switch command {
+        case let .swipe(rowID): swipe(rowID, tuning: tuning)
+        case let .trace(rowIDs, edgeHold): trace(rowIDs, edgeHold: edgeHold, tuning: tuning)
+        case let .purchase(item): purchase(item, tuning: tuning)
+        case .emptyTrash: emptyTrash(tuning: tuning)
+        case let .choosePerk(perk): choosePerk(perk, tuning: tuning)
         }
     }
 
@@ -62,49 +91,16 @@ extension GameState {
     }
 }
 
-// MARK: - 行の出し入れ
+// MARK: - 稼ぎと手の速さ
 
 extension GameState {
-    private mutating func clearRow(at index: Int, tuning: Tuning) -> GameEvent {
-        let row = rows.remove(at: index)
-        inboxRemaining -= row.mailCount
-        totalRemaining -= row.mailCount
-        let multiplier = row.kind == .attachment ? tuning.economy.attachmentMultiplier : 1
-        let gained = row.mailCount * tuning.economy.kilobytesPerMail * multiplier
-        freeSpaceKB += gained
-        return .rowCleared(row: row, index: index, freeSpaceGainedKB: gained)
+    /// 直近の稼ぎ（KB/秒）。ゴミ箱の上乗せは含み、金のメールの払い出しは含まない。
+    public func earnedKBPerSecond(tuning: Tuning) -> Double {
+        rateMeter.earnedKBPerSecond(at: playTime, window: tuning.economy.rateWindow)
     }
 
-    /// 行が消えたあとの後始末。空になった受信箱を閉じて次を開き、行を足す。
-    private mutating func settle(tuning: Tuning) -> [GameEvent] {
-        var events: [GameEvent] = []
-        if inboxRemaining == 0 {
-            events.append(.inboxEmptied(index: inboxIndex))
-            if tuning.inboxes.indices.contains(inboxIndex + 1) {
-                inboxIndex += 1
-                inboxRemaining = tuning.inboxes[inboxIndex].mailCount
-                events.append(.inboxOpened(index: inboxIndex))
-            } else {
-                events.append(.gameCompleted)
-            }
-        }
-        events += refillRows(tuning: tuning)
-        return events
-    }
-
-    /// 一覧に空きがあり、まだ並んでいない未読がある間、行を下に足す。
-    private mutating func refillRows(tuning: Tuning) -> [GameEvent] {
-        var events: [GameEvent] = []
-        var queued = rows.reduce(0) { $0 + $1.mailCount }
-        while rows.count < tuning.board.rowCapacity, queued < inboxRemaining {
-            let isAttachment = Double.random(in: 0 ..< 1, using: &generator) < tuning.economy
-                .attachmentShare
-            let row = Row(id: nextRowID, kind: isAttachment ? .attachment : .plain, mailCount: 1)
-            nextRowID += 1
-            queued += row.mailCount
-            rows.append(row)
-            events.append(.rowAppeared(row: row, index: rows.count - 1))
-        }
-        return events
+    /// 直近に手で消した速さ（行/秒）。
+    public func handRowsPerSecond(tuning: Tuning) -> Double {
+        rateMeter.handRowsPerSecond(at: playTime, window: tuning.economy.rateWindow)
     }
 }

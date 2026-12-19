@@ -20,11 +20,16 @@ are named `<scenario>-<frame>-<label>.png`.
 
 ## Write a scenario
 
-Add a `Scenario` in `Sources/GamePreview/Scenarios.swift` and list it in
-`Scenario.all`. `swipe-row` is the template. Through a `Stage`:
+Add a `Scenario` beside its relatives in `Sources/GamePreview` (`Trace…`,
+`Bar…`, `Milestone…Scenarios.swift`) and list it in `Scenario.all`. `swipe-row`
+is the template. `Stage(tuning:owning:)` starts a game that already has
+upgrades; `Tuning.plain()` removes new, gold and attachment mail so counts can
+be done by hand. Read prices from `shopOffers`, since tuning moves them.
+Through a `Stage`:
 
-1. Send input with `scene.pointerDown/Moved/Up`, the path iOS touches take,
-   and call `stage.advance(frames:)` between moves (one frame is 1/60 s).
+1. Send input with `stage.drag`, `swipeRow` or `tap`, or directly with
+   `scene.pointerDown/Moved/Up`, the path iOS touches take, and call
+   `stage.advance(frames:)` between moves (one frame is 1/60 s).
 2. `stage.capture("label")` at the start, mid-motion and after settling.
 3. Assert three layers, because each catches what the others miss:
    - **State**: `stage.store.state` (total, inbox, free space).

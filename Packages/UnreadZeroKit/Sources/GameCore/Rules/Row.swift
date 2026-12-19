@@ -5,11 +5,14 @@ public struct Row: Identifiable, Codable, Equatable, Sendable {
     public let kind: MailKind
     /// この行が表す未読の通数。
     public let mailCount: Int
+    /// 新着か。消すと空き容量にはなるが、残りの数字は減らない。
+    public let isNew: Bool
 
-    public init(id: Int, kind: MailKind, mailCount: Int) {
+    public init(id: Int, kind: MailKind, mailCount: Int, isNew: Bool = false) {
         self.id = id
         self.kind = kind
         self.mailCount = mailCount
+        self.isNew = isNew
     }
 }
 
@@ -21,4 +24,6 @@ public enum MailKind: String, Codable, CaseIterable, Sendable {
     case plain
     /// 添付つき。空き容量が `Tuning.Economy.attachmentMultiplier` 倍になる。
     case attachment
+    /// 金のメール。払うと、直近の稼ぎ `Tuning.Economy.goldPayoutDuration` ぶんが入る。
+    case gold
 }

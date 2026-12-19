@@ -40,11 +40,18 @@ example: `Command.swipe` → `GameState.apply` → `GameEvent.rowCleared`.
   the field there, read it from the rule, and update the design table in the
   same change. `Tuning.Economy.attachmentShare` is a placeholder the design
   does not give yet.
+- A price or a trash size is an `EarningSpan`: seconds of an inbox's expected
+  earnings, never the live rate, so a price cannot move while the player saves
+  for it.
+- Every cleared row goes through `GameState.clear`. Anything paid on top of a
+  row (gold) is kept out of the earnings meter and the trash; counted there,
+  gold and trash feed each other without limit.
 - Give each new value a lifetime: this gesture, this inbox, or the whole game.
 - `GameState` is the save. Changing a stored property's name or shape, or a
-  `MailKind` case name, breaks saves on players' devices: bump
-  `SaveCodec.currentVersion`, keep decoding the old version, and add a fixture
-  beside `SaveFixture.version1` instead of editing it.
+  `MailKind`, `Upgrade` or `Perk` raw value, breaks saves on players' devices:
+  bump `SaveCodec.currentVersion`, keep decoding the old version (a frozen
+  struct such as `SavedStateV1`), and add a fixture beside
+  `SaveFixture.version2` instead of editing one.
 - GameCore imports no UI, rendering or device framework (lint and
   `ArchitectureBoundaryTests` enforce it). A device effect is a value GameCore
   chooses, such as `FeedbackCue`, that `App/` performs. Storage stays behind

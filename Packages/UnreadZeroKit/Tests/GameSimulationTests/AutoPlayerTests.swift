@@ -4,16 +4,25 @@ import Testing
 
 @Suite("AutoPlayer")
 struct AutoPlayerTests {
-    @Test func `swiping three rows a second empties the first inbox in a thousand swipes`() {
-        var state = GameState(seed: 1, tuning: .starting)
+    /// 新着と金を止めた出発値。払った数と減った通数が 1 対 1 になる。
+    private var withoutNewMail: Tuning {
+        var tuning = Tuning.starting
+        tuning.economy.newMailSharePerInbox = 0
+        tuning.economy.goldShare = 0
+        return tuning
+    }
 
-        let report = AutoPlayer().play(&state, untilInboxIsEmpty: 0)
+    @Test func `swiping three rows a second empties the first inbox in a thousand swipes`() {
+        let plain = withoutNewMail
+        var state = GameState(seed: 1, tuning: plain)
+
+        let report = AutoPlayer(tuning: plain).play(&state, untilInboxIsEmpty: 0)
 
         #expect(report.commandCount == 1_000)
         #expect(report.mailsCleared == 1_000)
         #expect(state.inboxIndex == 1)
         #expect(state.totalRemaining == 999_999_000)
-        // 毎秒 3 行で 1,000 行。設計の目安（8 分）より短いのは、新着がまだ無いため。
+        // 毎秒 3 行で 1,000 行。設計の目安（8 分）より短いのは、新着が無いため。
         #expect(report.playTime > .seconds(333))
         #expect(report.playTime < .seconds(334))
         // 添付つきが混ざる分だけ、通数より多く貯まる。

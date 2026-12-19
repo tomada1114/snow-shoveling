@@ -27,7 +27,13 @@ system randomness, so the same seed and commands give the same state. When a
 case needs a small world, copy `Tuning.starting` and shrink it (two inboxes of
 2 and 3 mails reach the end in five swipes). Advance time with
 `advance(by:)` to just before and exactly at a boundary. Use worked numbers,
-not a second copy of the rule's formula.
+not a second copy of the rule's formula. Rule tests start from `Tuning.quiet`,
+which pins the prices; only `FirstInboxTests` reads the shipped ones.
+
+For pacing, print `AutoPlayer.Report` and read it as well as asserting: a run
+can stay inside its length band while everything is bought in the first half.
+Look at a couple of hundred seeds before trusting a band, since gold mail moves
+purchases by tens of seconds.
 
 Check the promises on every change that touches clearing: the total never
 rises, bonuses change free space only, and the game can always be finished.

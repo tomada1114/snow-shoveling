@@ -6,11 +6,15 @@ import Foundation
 /// 版を上げ、前の版を読んで今の形に直す分岐を `decode` に足す。前の版の読み込みは消さない。
 public enum SaveCodec {
     /// このビルドが書く版。
-    public static let currentVersion = 1
+    public static let currentVersion = 2
 
     private struct Envelope: Codable {
         var version: Int
         var state: GameState
+    }
+
+    private struct EnvelopeV1: Decodable {
+        var state: SavedStateV1
     }
 
     private struct VersionOnly: Decodable {
@@ -41,6 +45,11 @@ public enum SaveCodec {
                 throw .corrupted
             }
             return envelope.state
+        case 1:
+            guard let envelope = try? decoder.decode(EnvelopeV1.self, from: data) else {
+                throw .corrupted
+            }
+            return GameState(envelope.state)
         default:
             throw .unsupportedVersion(header.version)
         }

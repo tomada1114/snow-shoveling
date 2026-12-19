@@ -19,6 +19,12 @@ scene, tap hit areas, or suspend and resume. The Mac preview images include
 none of these. For suspend and resume, send the app to the background, return
 and confirm it continues from the saved state.
 
+To reach the perk choice, the empty inbox and the second inbox in a minute,
+launch a debug build with `-quickInbox YES`: inbox 1 shrinks to 20 mails worth
+20 KB each, and the game saves to its own `quick-save.json`. Pacing and prices
+seen this way mean nothing. Panels open slowly on a busy Mac, so wait for the
+screen to settle before the next tap or before calling it a hang.
+
 Boot a single simulator, because the owner is working on the same Mac.
 Drive builds and Simulator from the command line and leave the Xcode window
 closed. Run `open -b com.apple.dt.Xcode` on its own only when the owner asks

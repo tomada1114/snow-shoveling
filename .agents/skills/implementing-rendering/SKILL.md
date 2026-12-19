@@ -19,6 +19,11 @@ rows out from `store.state` again.
 - Show the change at the moment of contact. A touched row changes color in
   `pointerDown` and follows the finger in `pointerMoved`; durations come from
   `Tuning.Feel` by name.
+- The scene is created at `GameScene.defaultSize` and resized to the device,
+  so anything laid out by width must be redone in `didChangeSize`.
+- `isSuspended` freezes the scene behind a SwiftUI panel. Announce a panel
+  (`onPerksReady`) only after rows have settled, or the frozen frame shows
+  them halfway.
 - Reuse nodes. Hundreds of rows will fly at once, so a cleared `RowNode` goes
   back to `spareNodes` and `configure(row:size:)` resets everything a previous
   use changed.
@@ -29,11 +34,11 @@ rows out from `store.state` again.
 | --- | --- | --- |
 | Positions and hit-testing | `BoardLayout`, a value type | Unit-tested without a scene |
 | Colors and fonts | `Theme`, as `RGB` values | Scenarios compare pixels to them |
-| A threshold that turns a finger movement into an action | GameCore, like `SwipeGesture` | Tested with numbers, tuned in `Tuning` |
+| A threshold that turns a finger movement into an action | GameCore, like `DragGesture` and `SwipeGesture` | Tested with numbers, tuned in `Tuning` |
 | Finger input | `pointerDown/Moved/Up/Cancelled` in scene coordinates | iOS touches and replayed scenarios take the same path |
-| Counters visible during play | SpriteKit (`HeaderNode`) | SwiftUI overlays are missing from Mac images |
-| Shop, settings, result card | SwiftUI in `App/` | Text-heavy screens outside the list |
-| Vibration, sound | `onFeedback` and similar closures, set by `App/` | The package stays free of device APIs |
+| Counters and buttons visible during play | SpriteKit (`HeaderNode`, `FooterNode`, `NoticeNodes`) | SwiftUI overlays are missing from Mac images |
+| Shop, settings, perk choice, result card | SwiftUI in `App/`, sending commands through `GameScene.send` | Text-heavy screens outside the list |
+| Vibration, sound, opening a panel | `onFeedback`, `onSound`, `onShopRequested`, `onPerksReady`, set by `App/` | The package stays free of device APIs |
 
 ## Constraints that bite
 

@@ -45,4 +45,16 @@ final class InMemorySaveStore: SaveStoring {
             throw error
         }
     }
+
+    func erase() throws(SaveError) {
+        let error: SaveError? = storage.withLock { stored in
+            if stored.saveError == nil {
+                stored.data = nil
+            }
+            return stored.saveError
+        }
+        if let error {
+            throw error
+        }
+    }
 }

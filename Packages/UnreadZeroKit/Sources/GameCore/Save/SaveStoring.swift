@@ -6,6 +6,8 @@ public protocol SaveStoring: Sendable {
     func load() throws(SaveError) -> Data?
     /// データを置き換える。失敗したら前のデータが残る。
     func save(_ data: Data) throws(SaveError)
+    /// データを消す。無ければ何もしない。失敗したら前のデータが残る。
+    func erase() throws(SaveError)
 }
 
 public enum SaveError: Error, Equatable, Sendable {

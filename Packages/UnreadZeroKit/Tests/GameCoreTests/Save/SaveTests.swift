@@ -51,6 +51,62 @@ struct SaveCodecTests {
             Row(id: 1, kind: .plain, mailCount: 1),
             Row(id: 2, kind: .attachment, mailCount: 1),
         ])
+        // 版 1 に無かった物は、持っていない所から始まる。
+        #expect(state.clearedMailCount == 0)
+        #expect(state.largestBatchMailCount == 0)
+        #expect(state.trashKB == 0)
+        #expect(state.perks.isEmpty)
+        #expect(Upgrade.allCases.allSatisfy { state.level(of: $0) == 0 })
+        #expect(try SaveCodec.decode(SaveCodec.encode(state)) == state)
+    }
+
+    /// 強化、止めた差出人、計測の途中、ゴミ箱、特典の候補を全部持った一局。
+    private func busyState(tuning: Tuning) -> GameState {
+        var state = GameState(seed: 5, tuning: tuning)
+        state.own(.trace, tuning: tuning)
+        state.own(.autoFeed, tuning: tuning, level: 2)
+        state.own(.trashCan, tuning: tuning)
+        let sender = Sender(inboxIndex: 0, number: 1)
+        _ = state.apply(.purchase(.unsubscribe(sender)), tuning: tuning.withFreeShop)
+        while state.perkOffer.isEmpty {
+            _ = state.advance(by: .milliseconds(300))
+            let ids = state.rows.prefix(7).map(\.id)
+            _ = state.apply(.trace(rowIDs: ids, edgeHold: .seconds(1)), tuning: tuning)
+        }
+        return state
+    }
+
+    @Test func `everything a game collects survives, and both copies play on alike`() throws {
+        let tuning = Tuning.starting
+        var state = busyState(tuning: tuning)
+        var restored = try SaveCodec.decode(SaveCodec.encode(state))
+
+        #expect(restored == state)
+        #expect(restored.perkOffer == state.perkOffer)
+        #expect(restored.trashKB > 0)
+        #expect(restored.newMailShare(tuning: tuning) == 0.2)
+        let perk = try #require(state.perkOffer.first)
+        for command in [.choosePerk(perk), .emptyTrash, Command.swipe(rowID: state.rows[0].id)] {
+            #expect(state.apply(command, tuning: tuning) == restored.apply(command, tuning: tuning))
+        }
+        #expect(restored == state)
+    }
+
+    /// 版 1 と同じく、文字列は書き換えない。
+    @Test func `a version 2 save written by an earlier build still loads`() throws {
+        let state = try SaveCodec.decode(Data(SaveFixture.version2.utf8))
+
+        #expect(state.inboxRemaining == 498)
+        #expect(state.clearedMailCount == 624)
+        #expect(state.largestBatchMailCount == 16)
+        #expect(state.level(of: .autoFeed) == 2)
+        #expect(state.level(of: .trashCan) == 1)
+        #expect(state.level(of: .swipeBlast) == 0)
+        #expect(state.hasStopped(Sender(inboxIndex: 0, number: 1)))
+        #expect(state.trashKB == 90)
+        #expect(state.perkOffer == [.lookahead, .goldRain, .generousTrash])
+        #expect(state.earnedKBPerSecond(tuning: .starting) == 5)
+        #expect(state.rows.map(\.isNew) == [false, true, false])
     }
 }
 
@@ -67,6 +123,10 @@ struct FileSaveStoreTests {
         try store.save(Data("second".utf8))
 
         #expect(try store.load() == Data("second".utf8))
+
+        try store.erase()
+        #expect(try store.load() == nil)
+        try store.erase()
     }
 }
 
@@ -109,5 +169,28 @@ struct GameStoreTests {
 
         #expect(!store.save())
         #expect(!store.send(.swipe(rowID: store.state.rows[0].id)).isEmpty)
+    }
+
+    @Test func `restarting erases the save and deals a new game that can be saved again`() {
+        let saves = InMemorySaveStore(data: Data("damaged".utf8))
+        let store = GameStore(saves: saves, seed: 9)
+        store.send(.swipe(rowID: store.state.rows[0].id))
+
+        #expect(store.restart(seed: 10))
+
+        #expect(saves.data == nil)
+        #expect(store.state == GameState(seed: 10, tuning: .starting))
+        #expect(store.loadFailure == nil)
+        #expect(store.save())
+    }
+
+    @Test func `when the save cannot be erased, the current game stays`() {
+        let saves = InMemorySaveStore(saveError: .unwritable)
+        let store = GameStore(saves: saves, seed: 9)
+        store.send(.swipe(rowID: store.state.rows[0].id))
+        let before = store.state
+
+        #expect(!store.restart(seed: 10))
+        #expect(store.state == before)
     }
 }

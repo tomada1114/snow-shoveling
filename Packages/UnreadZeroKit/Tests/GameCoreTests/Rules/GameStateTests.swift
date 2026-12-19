@@ -3,7 +3,7 @@ import Testing
 
 @Suite("GameState — swiping rows")
 struct GameStateSwipeTests {
-    private let tuning = Tuning.starting
+    private let tuning = Tuning.quiet
 
     @Test func `a new game shows a full list and the whole billion`() {
         let state = GameState(seed: 1, tuning: tuning)
@@ -82,9 +82,7 @@ struct GameStateSwipeTests {
 @Suite("GameState — emptying inboxes")
 struct GameStateInboxTests {
     private var tuning: Tuning {
-        var small = Tuning.starting
-        small.inboxes = [Tuning.Inbox(mailCount: 2), Tuning.Inbox(mailCount: 3)]
-        return small
+        Tuning.quiet(inboxes: 2, 3)
     }
 
     @Test func `the last mail of an inbox opens the next one`() {

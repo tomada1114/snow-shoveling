@@ -59,4 +59,20 @@ public final class GameStore {
             return false
         }
     }
+
+    /// セーブデータを消し、`seed` で新しい一局を始める。できたら `true`。
+    ///
+    /// 消せなければ前の一局をそのまま続ける。読めなかったセーブデータもここで消えるので、
+    /// 以後はまた保存できる。
+    @discardableResult
+    public func restart(seed: UInt64) -> Bool {
+        do {
+            try saves.erase()
+        } catch {
+            return false
+        }
+        state = GameState(seed: seed, tuning: tuning)
+        loadFailure = nil
+        return true
+    }
 }
