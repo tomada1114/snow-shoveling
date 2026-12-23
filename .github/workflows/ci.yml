@@ -42,8 +42,10 @@ jobs:
         # 載せてあるので `mise exec` は通さない（通すと macOS 専用の xcodegen まで入れようとする）。
         run: scripts/lint.sh
 
-  test:
-    name: Test & Preview
+  app:
+    # Mac が要る確認は、この job 1 つにまとめる。xcode-27 のランナーは空きが少なく、
+    # job を分けると、片方がランナーを得られずに落ちることが増える。
+    name: Test, Preview & Build
     runs-on: xcode-27
     timeout-minutes: 30
     steps:
@@ -74,19 +76,6 @@ jobs:
           path: build/preview
           if-no-files-found: warn
 
-  build:
-    name: Build the app
-    runs-on: xcode-27
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-
-      - uses: ./.github/actions/select-xcode
-
-      - uses: jdx/mise-action@f5be966e4a917d54244728e6a5fdcd1d93a35e6c # v5.2.6
-
       - name: Generate the Xcode project
         run: xcodegen generate
 
@@ -97,3 +86,20 @@ jobs:
           -scheme HaruMadeYukikaki
           -destination 'generic/platform=iOS Simulator'
           CODE_SIGNING_ALLOWED=NO
+
+  zizmor:
+    name: Workflow Security Lint
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: zizmor
+        uses: zizmorcore/zizmor-action@45d7276c9ca790aabd705e31ca99c6185c3e76dd # v0.8.1
+        with:
+          # 新しい版が規則を足しても、関係のない変更が急に落ちないように固定する。
+          version: "1.32.0"
+          # 結果は注釈で出す。SARIF を上げないので、権限は読み取りだけで足りる。
+          advanced-security: false

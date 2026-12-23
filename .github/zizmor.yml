@@ -1,0 +1,6 @@
+# CI の Workflow Security Lint（zizmor）の設定。
+rules:
+  # zizmor は `./.github/actions/…` の代わりに `$/…` と書くよう求めるが、mise.toml で
+  # 固定した actionlint がまだ `$/` を受け付けない。対応した版に上げたら、この例外を消す。
+  self-repository:
+    disable: true

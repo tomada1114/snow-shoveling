@@ -73,5 +73,6 @@ Simulator のメモリが足りなくなったら、[SimSlim](https://github.com
 ## 検査と hook
 
 - `scripts/lint.sh` を、`just lint`、git の pre-commit hook、CI が共用する。hook は `just install` で有効になる。
-- CI（`.github/workflows/ci.yml`）は、lint、テストと描画検査、iOS ビルドを走らせ、描画検査の画像を成果物として残す。
+- CI（`.github/workflows/ci.yml`）は、lint、テストと描画検査、iOS ビルドを走らせ、描画検査の画像を成果物として残す。workflow の危ない書き方は zizmor が見る。これは CI だけにあり、`just check` には入らない。
+- Mac が要る確認は 1 つの job にまとめ、GitHub の `xcode-27` ランナーで走らせる。空きが無いと、15 分待って `The job was not acquired by Runner` で落ちる。コードの失敗ではないので、時間を置いて走らせ直す。
 - SwiftLint は opt-in の規則を全部有効にし、外した規則には `.swiftlint.yml` に理由を書いてある。GameCore が描画や UI の framework を import しないことは、独自規則とテストの両方で守る。

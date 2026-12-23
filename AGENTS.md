@@ -41,6 +41,7 @@ Claude Code と Codex のどちらでも開発する。この文書が両方の�
 | `just build` | Xcode プロジェクトを作り直し、iOS Simulator 向けにビルド |
 | `just check-docs` | 文書のリンクと見出し、スキルの登録と独立の点検 |
 | `just check` | check-docs、lint、test、scenarios、build を順に。コミット前はこれ。CI は check-docs 以外を走らせる |
+| `just github-setup` | GitHub の設定・ラベル・main の保護を `.github/` のファイルに合わせる。GitHub に書き込むので、頼まれたときだけ |
 
 `*.xcodeproj` は git 管理外で、`project.yml` から作る。直すのは `project.yml`。
 
@@ -141,7 +142,8 @@ Packages/GameModules/
 - PR には、なぜ変えるか、確かめたこと、確かめていないことを書く。見た目の変更には `just scenarios` の画像を付ける。
 - PR を出す前に、差分を他人の目で読み直す。`Closes #N` は、issue の条件をすべて満たしたときだけ書く。
 - CI の結果は、最後の commit のものだけを数える。待ちや未実行は合格ではない。同じ失敗を 3 回直せなければ、止めて報告する。
-- これから作る物は GitHub の issue に置く。頼まれずに着手しない。「次の issue」と言われたら、`Depends on #N` がすべて閉じている中で番号が一番小さいものを選ぶ。
+- これから作る物は GitHub の issue に置く。頼まれずに着手しない。「次の issue」と言われたら、`Depends on #N` がすべて閉じている中で番号が一番小さいものを選ぶ。ラベルが `needs decision` か `on hold` のものは飛ばす。`playtest` のものは、終えたら本人に遊んでもらう。
+- ラベルの一覧と意味は `.github/labels.json` にある。
 
 ## 動作確認の分担
 

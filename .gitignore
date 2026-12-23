@@ -18,5 +18,8 @@ mise.local.toml
 # 手元だけで持つ、古い作業票（今の作業は GitHub の issue）
 .local-tickets/
 
+# Claude Code が作る、並行作業用の worktree
+.claude/worktrees/
+
 # OS
 .DS_Store

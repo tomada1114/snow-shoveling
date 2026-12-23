@@ -1,0 +1,10 @@
+[
+  {"name": "bug", "color": "d73a4a", "description": "決めた動きと違う"},
+  {"name": "enhancement", "color": "a2eeef", "description": "遊ぶ人から見えることを足す、変える"},
+  {"name": "documentation", "color": "0075ca", "description": "文書かスキルだけの変更"},
+  {"name": "chore", "color": "fef2c0", "description": "道具、CI、整理、テストなど、遊びが変わらない作業"},
+  {"name": "dependencies", "color": "0366d6", "description": "依存している物の版上げ（Dependabot が付ける）"},
+  {"name": "playtest", "color": "8250df", "description": "終わったら本人が実機で遊んで、続きを決める"},
+  {"name": "needs decision", "color": "e99695", "description": "本人が決めるまで着手しない"},
+  {"name": "on hold", "color": "cccccc", "description": "わざと止めている。理由はコメントにある"}
+]
