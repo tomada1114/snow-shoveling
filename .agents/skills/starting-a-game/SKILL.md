@@ -69,9 +69,11 @@ empty headings meant for later.
    that was never installed looks exactly like a passing one.
 3. Create the remote only when the owner asks. Watch the first CI run to the end; a
    runner label or an Xcode version may differ.
-4. Point the owner to the settings only they can change: secret scanning and push
-   protection, private vulnerability reports, and protection of the default branch
-   once CI has passed there.
+4. Once CI has passed on the default branch, ask the owner before running
+   `just github-setup`. It writes the labels, the repository settings and the branch
+   protection kept in `.github/` to GitHub, and ends direct pushes to that branch.
+   Set the description and topics by hand, and confirm that secret scanning and push
+   protection are on.
 
 ## 7. The first playable path
 

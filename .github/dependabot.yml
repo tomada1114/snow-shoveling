@@ -1,0 +1,17 @@
+# GitHub Actions の版だけを見る。Swift の外部パッケージは使っていないので、足したら
+# ここに swift を加える。mise.toml の道具は対象外で、手で上げる。
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directories:
+      - /
+      - /.github/actions/*
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+    labels: [dependencies]
+    groups:
+      actions-minor-and-patch:
+        patterns: ["*"]
+        update-types: [minor, patch]

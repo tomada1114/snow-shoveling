@@ -57,6 +57,10 @@ check-docs:
 # 変更を出す前の確認: check-docs、lint、test、scenarios、build を順に
 check: check-docs lint test scenarios build
 
+# GitHub の設定・ラベル・main の保護を .github/ のファイルに合わせる（GitHub に書き込む。管理者が手で走らせる）
+github-setup:
+    python3 scripts/setup_github.py
+
 # ビルドの生成物と、生成した Xcode プロジェクトを消す
 clean:
     rm -rf .build {{kit}}/.build build DerivedData HaruMadeYukikaki.xcodeproj
