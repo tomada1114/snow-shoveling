@@ -49,8 +49,13 @@ scenarios OUT="build/preview":
 build: generate
     xcodebuild build -project HaruMadeYukikaki.xcodeproj -scheme HaruMadeYukikaki -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO
 
-# 変更を出す前の確認: lint、test、scenarios、build を順に
-check: lint test scenarios build
+# 文書のリンクと見出し、スキルの登録を点検し、点検スクリプト自身のテストも走らせる
+check-docs:
+    python3 scripts/check_docs.py
+    python3 -m unittest discover -s scripts/tests
+
+# 変更を出す前の確認: check-docs、lint、test、scenarios、build を順に
+check: check-docs lint test scenarios build
 
 # ビルドの生成物と、生成した Xcode プロジェクトを消す
 clean:

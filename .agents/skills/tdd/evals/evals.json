@@ -1,0 +1,23 @@
+[
+  {
+    "skills": ["tdd"],
+    "query": "Add the big-throw bonus at 1.5 times the tool's starting load.",
+    "expected_behavior": [
+      "Write failing GameCore cases first for just below and exactly at the bound with expected yen worked out from the design table, run them and state why they failed, then make the smallest change that passes."
+    ]
+  },
+  {
+    "skills": ["tdd"],
+    "query": "Sometimes the place shows 0.1 kg left but no snow is visible and I can't finish it.",
+    "expected_behavior": [
+      "Reproduce the stuck state in a GameCore test with a fixed seed and a shrunken Tuning before any fix, fix the cause, and keep the regression test in the same commit."
+    ]
+  },
+  {
+    "skills": ["tdd"],
+    "query": "Write a test that proves throwing snow feels good.",
+    "expected_behavior": [
+      "Decline to turn feel into an automated test and send the question to the owner's playtest on a device."
+    ]
+  }
+]

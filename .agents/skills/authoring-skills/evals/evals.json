@@ -1,0 +1,23 @@
+[
+  {
+    "skills": ["authoring-skills"],
+    "query": "Copy the persisting-data skill from ios-template into this one.",
+    "expected_behavior": [
+      "Adapt instead of copying: drop SwiftData, repositories and migrations that do not exist here, notice that implementing-gameplay already owns saves, and extend it only with reasoning this game can use."
+    ]
+  },
+  {
+    "skills": ["authoring-skills"],
+    "query": "Add a skill that lists all tool prices so agents can find them quickly.",
+    "expected_behavior": [
+      "Decline to duplicate the numbers, because the game design document owns them, and link to it instead."
+    ]
+  },
+  {
+    "skills": ["authoring-skills"],
+    "query": "Remove the tuning-gameplay skill.",
+    "expected_behavior": [
+      "Remove the folder, the symlink and the AGENTS.md row together, fix links from other skills, and run just check-docs."
+    ]
+  }
+]

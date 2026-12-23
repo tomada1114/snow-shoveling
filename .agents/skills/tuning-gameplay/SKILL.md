@@ -9,7 +9,7 @@ Locate the moment the owner described and link it to the numbered item in
 [open questions](../../../docs/product/open-questions.md) it would answer,
 for example item 4 when a full load interrupts the fun, or item 7 when the
 same upgrade always comes first. A rule that misfired is a bug: reproduce
-it with [testing-gameplay](../testing-gameplay/SKILL.md) before tuning around it.
+it with [tdd](../tdd/SKILL.md) before tuning around it.
 
 Change one value and predict the observable difference first, such as "with
 a shorter `throwDuration` the owner can still tell a big throw from a small

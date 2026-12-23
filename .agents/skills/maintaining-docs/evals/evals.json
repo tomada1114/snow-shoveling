@@ -1,0 +1,23 @@
+[
+  {
+    "skills": ["maintaining-docs"],
+    "query": "The big-throw names are fine. Mark that as decided.",
+    "expected_behavior": [
+      "Remove the proposal mark only from the names of the big throws, leave the other marked points as they are, and report what is still a proposal."
+    ]
+  },
+  {
+    "skills": ["maintaining-docs"],
+    "query": "Change the shovel price to 1,200 yen.",
+    "expected_behavior": [
+      "Change the design table first, search every document, skill and Tuning for copies, recompute or flag the first-ten-minutes timeline and district 1 estimate, and run just check-docs."
+    ]
+  },
+  {
+    "skills": ["maintaining-docs"],
+    "query": "The code still talks about mail, so update the design to match what is implemented.",
+    "expected_behavior": [
+      "Refuse to rewrite the snow design from the old code, explain that the design is the specification and the gap is known, and offer to correct README.md if it misstates what runs."
+    ]
+  }
+]

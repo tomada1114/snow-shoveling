@@ -1,0 +1,23 @@
+[
+  {
+    "skills": ["writing-swift"],
+    "query": "Add the snowplow as a fifth tool case.",
+    "expected_behavior": [
+      "Extend every switch over the tool enum explicitly without adding a default, keep saved case names unchanged, and put the tool's numbers in Tuning."
+    ]
+  },
+  {
+    "skills": ["writing-swift"],
+    "query": "The compiler says this class is not Sendable. Mark it @unchecked Sendable.",
+    "expected_behavior": [
+      "Decline to silence the diagnostic, and make the type a value or isolate it to the main actor, asking the owner only if neither works."
+    ]
+  },
+  {
+    "skills": ["writing-swift"],
+    "query": "swift test passes, so the SKColor change in GameRendering is done, right?",
+    "expected_behavior": [
+      "Point out that the Mac tests do not compile the iOS side, and run just build before calling it done."
+    ]
+  }
+]

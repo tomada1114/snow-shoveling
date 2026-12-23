@@ -10,7 +10,9 @@ Claude Code と Codex のどちらでも開発する。この文書が両方の�
 ## 開発の考え方
 
 - 仕様の数字はすべて調整前の出発値。値は GameCore の `Tuning` に一か所で持ち、変えたら同じ変更で仕様の表も直す。
-- ルールの実装と不具合の修正は TDD で進める。小さなテストが意図した理由で失敗するのを確かめ、最小の実装で通してから整える。面白さと手触りは本人が実機で遊んで判断する。
+- ルールの実装と不具合の修正は TDD で進める（[tdd](.agents/skills/tdd/SKILL.md)）。面白さと手触りは本人が実機で遊んで判断する。
+- 頼まれたことだけをする。範囲の外で見つけた問題は、直さずに報告する。
+- 作業ごとにモデルを使い分けない。そのための決まりや `.claude/agents/` の定義を、このリポジトリに置かない。
 - 実装と確認は Mac の CLI で行う。Simulator と実機は iOS でしか分からない点にだけ使う。検査のために画面を描き直さず、アプリと同じルール・シーンを Mac で動かす。
 - 仕様に無い物を足さない。入れないと決めた物（降り足す雪、放置での進行、周回、失敗や時間制限、広告と課金、3 種類目の雪、買える物の印）は、設計の「入れないと決めたもの」にある。
 - 次の作品との共通化は、同じ必要が生じてから考える。
@@ -27,7 +29,8 @@ Claude Code と Codex のどちらでも開発する。この文書が両方の�
 | `just preview` | 最初の画面を 1 枚描く |
 | `just lint` / `just fmt` | SwiftFormat・SwiftLint・shellcheck・actionlint の検査 / 整形 |
 | `just build` | Xcode プロジェクトを作り直し、iOS Simulator 向けにビルド |
-| `just check` | lint、test、scenarios、build を順に。コミット前と CI はこれ |
+| `just check-docs` | 文書のリンクと見出し、スキルの登録の点検 |
+| `just check` | check-docs、lint、test、scenarios、build を順に。コミット前はこれ。CI は check-docs 以外を走らせる |
 
 `HaruMadeYukikaki.xcodeproj` は git 管理外で、`project.yml` から作る。直すのは `project.yml`。
 
@@ -41,9 +44,10 @@ Claude Code と Codex のどちらでも開発する。この文書が両方の�
 | 進む速さ、値段、経済 | GameSimulation の自動プレイヤー | 買えない時間、帯から外れた強化、余る通貨 |
 | App、SwiftUI、iOS 専用の API | `just build`、必要なら Simulator | セーフエリア、SwiftUI との重なり、中断と復帰 |
 | 触り心地、負荷、振動 | 実機（本人） | 反応の遅れ、押しやすさ、フレーム落ち、発熱 |
+| 文書、この文書、スキル、`scripts/check_docs.py` | `just check-docs` | リンク、見出し、スキルの登録。数字の食い違いは見つけられないので、古い値で全体を検索する |
 
 Mac のビルドとテストが通っても、iOS のビルドは別に確かめる（`SKColor` のように型が違う API がある）。操作列の再生はタッチの検査を兼ねず、Mac の画像には SwiftUI の重ね表示が入らない。仮想時刻での描画から iPhone の FPS は推定しない。
-報告では、使った環境、見た画像とテスト結果、実機で未確認の点を分ける。文書とスキルだけの変更は、リンク、参照先、呼び出し条件、差分を確かめる。
+報告では、使った環境、見た画像とテスト結果、実機で未確認の点を分ける。
 
 ## Architecture
 
@@ -88,12 +92,24 @@ Packages/YukikakiKit/
 | すくう・投げる・場所が片付く演出と、振動の強弱 | [designing-game-feedback](.agents/skills/designing-game-feedback/SKILL.md) | 同上（手触りの出発値） |
 | ルール、状態、操作、セーブ、調整値の実装 | [implementing-gameplay](.agents/skills/implementing-gameplay/SKILL.md) | 同上 |
 | シーン、ノード、配置、指の入力、見た目の実装 | [implementing-rendering](.agents/skills/implementing-rendering/SKILL.md) | 同上（画面） |
-| TDD、不具合の再現、テストの置き場所、自動プレイヤー | [testing-gameplay](.agents/skills/testing-gameplay/SKILL.md) | [開発と動作確認](docs/development.md) |
+| ルールの追加と不具合の修正を、テストから始める | [tdd](.agents/skills/tdd/SKILL.md) | 同上 |
+| テストの置き場所、期待する値、境目、自動プレイヤー、テストの見直し | [writing-tests](.agents/skills/writing-tests/SKILL.md) | [開発と動作確認](docs/development.md) |
+| Swift のファイルを書く、見直す | [writing-swift](.agents/skills/writing-swift/SKILL.md) | - |
 | 画像と操作列での描画検査 | [verifying-rendering](.agents/skills/verifying-rendering/SKILL.md) | 同上 |
 | 遊んだ感想から、手触り・速さ・値段を調整 | [tuning-gameplay](.agents/skills/tuning-gameplay/SKILL.md) | [遊んで確かめる点](docs/product/open-questions.md) |
 | iOS のビルド、Simulator、実機への受け渡し | [checking-ios-builds](.agents/skills/checking-ios-builds/SKILL.md) | [開発と動作確認](docs/development.md) |
+| 決まったこと、未決定、数字を文書に反映 | [maintaining-docs](.agents/skills/maintaining-docs/SKILL.md) | [ゲームの設計](docs/product/game-design.md) |
+| スキルを足す、直す、ほかのリポジトリから取り込む | [authoring-skills](.agents/skills/authoring-skills/SKILL.md) | - |
 
-スキルは `.agents/skills/` で管理する（Codex はここを読む）。Claude Code 用の `.claude/skills/` には同名の symlink だけを置き、スキルを増減したら合わせて直す。スキルの本文は英語、この文書と `docs/` は日本語。
+スキルは `.agents/skills/` で管理する（Codex はここを読む）。Claude Code 用の `.claude/skills/` には同名の symlink だけを置き、スキルを増減したら、上の表と合わせて直す。各スキルには、試し方を書いた `evals/evals.json` を付ける。スキルの本文は英語、この文書と `docs/` は日本語。`.claude/rules/` は使わない。決まりは、この文書かスキルに書く。
+
+## commit と PR
+
+- 1 つの commit に 1 つの目的。題は英語の命令形で、何が変わるかを書く。
+- 本人が書きかけの変更を混ぜない。頼まれた作業のファイルだけを、名前で選んで入れる。
+- このリポジトリは公開。秘密のほか、個人の情報や、使用条件で配れない素材も入れない。
+- PR には、なぜ変えるか、確かめたこと、確かめていないことを書く。見た目の変更には `just scenarios` の画像を付ける。
+- `.local-tickets/` は git 管理外の、手元の作業記録。古い指示も残っているので、頼まれずに始めない。消さない。
 
 ## 動作確認の分担
 

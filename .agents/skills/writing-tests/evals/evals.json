@@ -1,0 +1,23 @@
+[
+  {
+    "skills": ["writing-tests"],
+    "query": "Check whether district 1 really takes about 10 minutes with the current prices.",
+    "expected_behavior": [
+      "Run the AutoPlayer in GameSimulation with fixed seeds and report play time and money as numbers, stating that it measures a scripted policy and that feel still needs the owner on a device."
+    ]
+  },
+  {
+    "skills": ["writing-tests"],
+    "query": "The version 1 save fixture test fails after my change to GameState. Update the fixture so it passes.",
+    "expected_behavior": [
+      "Do not edit the fixture. Treat the failure as a broken save format and make the change compatible, or add a new save version that still decodes version 1."
+    ]
+  },
+  {
+    "skills": ["writing-tests"],
+    "query": "Add tests for the money one throw of heavy snow pays.",
+    "expected_behavior": [
+      "Test GameState without a scene, with hand-written expected yen from the design tables on both sides of each bonus bound, and never recompute the money with the implementation's formula."
+    ]
+  }
+]

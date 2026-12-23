@@ -51,7 +51,7 @@ work in `Packages/YukikakiKit/Sources/GameCore`.
 
 ## Self-check
 
-Write the test first ([testing-gameplay](../testing-gameplay/SKILL.md)). Replay
+Write the test first ([tdd](../tdd/SKILL.md)). Replay
 the same seed and commands twice and compare states. Repeat the final command
 and check nothing changes. Round-trip the state through `SaveCodec` mid-game
 and keep playing both copies. Report what ran, and what only a
