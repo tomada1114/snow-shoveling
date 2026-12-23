@@ -1,0 +1,40 @@
+name: 作る物
+description: 遊ぶ人から見えることを足す、変える
+labels: [enhancement]
+body:
+  - type: textarea
+    id: purpose
+    attributes:
+      label: 目的
+      description: 遊ぶ人にとって何が変わるか。なぜ今か。
+    validations:
+      required: true
+  - type: textarea
+    id: do
+    attributes:
+      label: すること
+      description: 動きと数字をそのまま書く。数字は、どこで決まったかも。
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: 完了の条件
+      description: テスト、描画検査の画像、コマンドで、はい・いいえが言えること。
+      value: "- [ ] "
+    validations:
+      required: true
+  - type: textarea
+    id: playing
+    attributes:
+      label: 遊んで決めること
+      description: 試す場面と、答えてほしい問い。無ければ空のまま。
+  - type: textarea
+    id: out
+    attributes:
+      label: この issue でしないこと
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: 先に終わっている必要がある issue
+      description: "1 行に 1 つ、`Depends on #N` の形で書く。無ければ空のまま。"

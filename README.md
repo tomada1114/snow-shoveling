@@ -1,5 +1,7 @@
 # 春まで雪かき
 
+[![CI](https://github.com/tomada1114/snow-shoveling/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/tomada1114/snow-shoveling/actions/workflows/ci.yml)
+
 雪に埋もれた町を、指ですくって投げて掘り出し、春にする iPhone のゲーム。Swift・SpriteKit・SwiftUI で作っている。
 
 ## いま動く範囲

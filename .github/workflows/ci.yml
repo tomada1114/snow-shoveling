@@ -97,3 +97,18 @@ jobs:
           -scheme HaruMadeYukikaki
           -destination 'generic/platform=iOS Simulator'
           CODE_SIGNING_ALLOWED=NO
+
+  zizmor:
+    name: Workflow Security Lint
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: zizmor
+        uses: zizmorcore/zizmor-action@45d7276c9ca790aabd705e31ca99c6185c3e76dd # v0.8.1
+        with:
+          # 結果は注釈で出す。SARIF を上げないので、権限は読み取りだけで足りる。
+          advanced-security: false

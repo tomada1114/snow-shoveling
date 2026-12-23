@@ -1,0 +1,23 @@
+name: 裏側の作業
+description: 道具、CI、整理、テスト、文書など、遊びが変わらない作業
+labels: [chore]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: 今、何が困るか
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: 完了の条件
+      description: 確かめるテストかコマンドを書く。
+      value: "- [ ] "
+    validations:
+      required: true
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: 先に終わっている必要がある issue
+      description: "1 行に 1 つ、`Depends on #N` の形で書く。無ければ空のまま。"
