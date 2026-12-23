@@ -1,6 +1,6 @@
 ---
 name: configuring-the-project
-description: Change the Xcode project, the Swift package or the toolchain - project.yml and generation, Info.plist keys, targets, versions, signing settings, whether to take a third-party library or an asset, and moving a tool or Xcode version. Use when editing project.yml, Package.swift, mise.toml or .xcode-version, when considering a dependency, or when a build differs between machines or between Debug and Release.
+description: Change the Xcode project, the Swift package or the toolchain - project.yml and generation, Info.plist keys, targets, versions, signing settings, whether to take a third-party library or an asset, moving a tool or Xcode version, and judging a bot's version bump. Use when editing project.yml, Package.swift, mise.toml or .xcode-version, when considering a dependency, when a Dependabot or Renovate pull request is open, or when a build differs between machines or between Debug and Release.
 ---
 
 # Configure in one place
@@ -59,6 +59,23 @@ stricter than allowing it inside an app.
   knowing which one broke the build.
 - `MARKETING_VERSION` is what players see. `CURRENT_PROJECT_VERSION` rises with
   every uploaded build.
+
+## A bot's version bump
+
+A green check says the workflows still run, not that the new code is wanted. Before
+recommending the merge:
+
+- Read the release notes of every version in between. Below 1.0.0 a minor bump may
+  break things, so read it as a major one, even when the bot groups it with patches.
+- For an action, the full commit hash and the version comment change together, and
+  the hash is the one that tag points to.
+- Stop and tell the owner when the bump changes `permissions`, a secret or a trigger,
+  when the publisher or repository changed, or when it brings a new package.
+- Never loosen a check to let a bump through
+  ([changing-gates](../changing-gates/SKILL.md)). Fix the code, or leave the bump open
+  and say what blocks it.
+
+Merge only when the owner asked for that merge, on checks that ran after the last push.
 
 ## Self-check
 

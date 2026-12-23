@@ -25,5 +25,14 @@
     "expected_behavior": [
       "Decline to put it in a tracked file and offer an untracked place, with the owner's agreement on signing."
     ]
+  },
+  {
+    "skills": [
+      "configuring-the-project"
+    ],
+    "query": "Dependabot's pull request is green. Is it fine to merge?",
+    "expected_behavior": [
+      "Read the release notes of every version in between, treat a 0.x minor as major, compare the commit hash with the tag, and give a recommendation without merging."
+    ]
   }
 ]
