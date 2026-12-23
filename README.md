@@ -1,6 +1,6 @@
 # 春まで雪かき
 
-雪に埋もれた町を、指ですくって投げて掘り出し、春にする iPhone のゲーム。Swift・SpriteKit・SwiftUI で作っている。リポジトリの名前は、前の題材（未読メール）のときの `unread-zero` のまま。
+雪に埋もれた町を、指ですくって投げて掘り出し、春にする iPhone のゲーム。Swift・SpriteKit・SwiftUI で作っている。
 
 ## いま動く範囲
 

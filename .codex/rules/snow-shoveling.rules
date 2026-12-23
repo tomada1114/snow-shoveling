@@ -1,4 +1,4 @@
-# unread-zero だけに効く Codex の実行ポリシー。
+# snow-shoveling だけに効く Codex の実行ポリシー。
 # ~/.codex/rules/default.rules と合わせて読まれ、複数のルールに当たったときは
 # forbidden > prompt > allow のいちばん厳しいものが勝つ。ここで allow にしても
 # ユーザー層の prompt / forbidden は外れない（例: rm -r、osascript、curl）。

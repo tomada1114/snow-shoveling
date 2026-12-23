@@ -114,7 +114,7 @@ struct SaveCodecTests {
 struct FileSaveStoreTests {
     @Test func `nothing is stored at first, and what is saved is what loads`() throws {
         let directory = FileManager.default.temporaryDirectory
-            .appendingPathComponent("unread-zero-tests-\(UUID().uuidString)")
+            .appendingPathComponent("snow-shoveling-tests-\(UUID().uuidString)")
         defer { try? FileManager.default.removeItem(at: directory) }
         let store = FileSaveStore(fileURL: directory.appendingPathComponent("nested/save.json"))
 

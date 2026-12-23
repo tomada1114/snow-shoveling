@@ -1,6 +1,6 @@
-# unread-zero の Codex の設定。~/.codex/config.toml より優先される。
+# snow-shoveling の Codex の設定。~/.codex/config.toml より優先される。
 # 読み込まれるのは ~/.codex/config.toml でこのリポジトリが trusted のときだけ。
-# コマンド単位の許可は .codex/rules/unread-zero.rules に置く。
+# コマンド単位の許可は .codex/rules/snow-shoveling.rules に置く。
 #
 # サンドボックスは使わない。Simulator の起動と操作、xcodebuild のビルド、GamePreview の
 # Metal 描画（GPU を使う）、リポジトリの外のキャッシュ（DerivedData、SwiftPM、mise）は
