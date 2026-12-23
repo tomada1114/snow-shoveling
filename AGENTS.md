@@ -116,7 +116,7 @@ Packages/GameModules/
 | iOS のビルド、Simulator、実機への受け渡し | [checking-ios-builds](.agents/skills/checking-ios-builds/SKILL.md) |
 | issue を書く、設計を issue に分ける、開いている issue を整える | [writing-issues](.agents/skills/writing-issues/SKILL.md) |
 | lint・hook・CI・道具の版を変える。検査が邪魔に見えたとき | [changing-gates](.agents/skills/changing-gates/SKILL.md) |
-| `project.yml`、パッケージ、ライブラリや素材の採用、Xcode の版 | [configuring-the-project](.agents/skills/configuring-the-project/SKILL.md) |
+| `project.yml`、パッケージ、ライブラリや素材の採用、Xcode の版、bot が出した版上げの PR | [configuring-the-project](.agents/skills/configuring-the-project/SKILL.md) |
 | `scripts/`、hook、`justfile` のスクリプトを書く | [writing-repo-scripts](.agents/skills/writing-repo-scripts/SKILL.md) |
 | このリポジトリから次のゲームを始める | [starting-a-game](.agents/skills/starting-a-game/SKILL.md) |
 | スキルを足す、直す、ほかのリポジトリから取り込む | [authoring-skills](.agents/skills/authoring-skills/SKILL.md) |
