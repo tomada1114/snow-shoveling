@@ -28,6 +28,7 @@ others) name roles, so they stay as they are in every game.
 - `AGENTS.md`, `CLAUDE.md`, `.agents/skills/`, and `.claude/skills/` as symlinks
 - `justfile`, `mise.toml`, `.xcode-version`, `scripts/`, `.githooks/`, `.github/`
 - `.swiftlint.yml` files, `.swiftformat`, `.editorconfig`, `.gitignore`
+- `.codex/`, the Codex settings and command rules
 
 Copy tracked files only, so that no build output, personal setting or secret comes
 along. If something here must be edited before it fits the new game, it was in the
@@ -37,8 +38,10 @@ wrong place: fix it in the source repository too
 ## 3. Rename
 
 Change the project, target and scheme name and the bundle identifier in
-`project.yml`, then the same name in the `justfile`, the CI workflow, the `App`
-type and `README.md`. Reset the version to its first value. Then search every
+`project.yml`, then the same name in the `justfile`, `.swiftlint.yml`, the CI
+workflow, the `App` type and `README.md`. In `.codex/`, rename the rules file and
+change the names, the bundle identifier and the example commands inside: Codex checks
+each rule against its examples. Reset the version to its first value. Then search every
 tracked file, and file names, for the old name in each spelling: joined, hyphenated,
 lower case, and the displayed name.
 

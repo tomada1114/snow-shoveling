@@ -53,6 +53,15 @@ scenarios OUT="build/preview":
     mkdir -p '{{absolute_path(OUT)}}'
     cd {{kit}} && {{heavy}} swift run --scratch-path '{{scratch}}' GamePreview scenarios '{{absolute_path(OUT)}}'
 
+# 決めてある場面を 1 つだけ PNG に描く（NAME は just scenario-names が出す名前）
+scenario NAME OUT="build/preview":
+    mkdir -p '{{absolute_path(OUT)}}'
+    cd {{kit}} && {{heavy}} swift run --scratch-path '{{scratch}}' GamePreview scenario '{{NAME}}' '{{absolute_path(OUT)}}'
+
+# 決めてある場面の名前を出す
+scenario-names:
+    cd {{kit}} && {{heavy}} swift run --scratch-path '{{scratch}}' GamePreview list
+
 # アプリを iOS Simulator 向けにビルドする（署名なし。特定の端末は要らない）。Apple シリコン用だけを作る。Intel 用も含めたビルドは CI がする
 build: generate
     {{heavy}} xcodebuild build -project HaruMadeYukikaki.xcodeproj -scheme HaruMadeYukikaki -destination 'generic/platform=iOS Simulator' ARCHS=arm64 CODE_SIGNING_ALLOWED=NO

@@ -36,6 +36,7 @@ Claude Code と Codex のどちらでも開発する。この文書が両方の�
 | `just test` | パッケージの全テスト（Mac） |
 | `just test-fast <名前>` | 名前が合うテストだけ |
 | `just scenarios` | 操作列を再生する描画検査。画像は `build/preview/` |
+| `just scenario <名前>` | そのうち 1 本だけ。名前は `just scenario-names` が出す |
 | `just preview` | 最初の画面を 1 枚描く |
 | `just lint` / `just fmt` | SwiftFormat・SwiftLint・shellcheck・actionlint の検査 / 整形 |
 | `just build` | Xcode プロジェクトを作り直し、iOS Simulator 向けにビルド |

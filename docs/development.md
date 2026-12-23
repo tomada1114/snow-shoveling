@@ -16,14 +16,14 @@ iOS アプリと Mac の検査が、同じルール（GameCore）、同じシー
 
 ## 描画検査（GamePreview）
 
-`Packages/GameModules` で実行する。`just` のレシピは同じ物を呼ぶ。
-
 ```sh
-swift run GamePreview still <出力先.png> [幅x高さ]    # 最初の画面を 1 枚
-swift run GamePreview scenarios <出力先フォルダ>       # 全シナリオ
-swift run GamePreview scenario <名前> <出力先フォルダ>  # 1 本だけ
-swift run GamePreview list                             # シナリオの名前
+just preview [出力先.png]               # 最初の画面を 1 枚
+just scenarios [出力先フォルダ]          # 全シナリオ
+just scenario <名前> [出力先フォルダ]    # 1 本だけ
+just scenario-names                     # シナリオの名前
 ```
+
+出力先を省くと `build/preview/` に入る。
 
 シナリオは、乱数の種と画面の大きさを固定し、1/60 秒ずつ時刻を進めながら、アプリと同じ `GameScene.pointerDown/Moved/Up` に操作を送る。途中で 3 つを照らし合わせる。
 
