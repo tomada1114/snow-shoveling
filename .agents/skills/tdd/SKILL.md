@@ -1,6 +1,6 @@
 ---
 name: tdd
-description: Change the snow-shoveling game's behavior test-first - pick the surface a test drives, write the failing test, prove it fails for the right reason, make the smallest change that passes, refactor, and start every bug fix from a regression test. Use when adding or changing a rule, snow or money counting, an upgrade, a gesture threshold, a save or a script, when fixing a bug, or when a test written after the code only restates it. Where a test goes and what it asserts is writing-tests.
+description: Change a game's behavior test-first - pick the surface a test drives, write the failing test, prove it fails for the right reason, make the smallest change that passes, refactor, and start every bug fix from a regression test. Use when adding or changing a rule, scoring or money, an upgrade, a gesture threshold, a save or a script, when fixing a bug, or when a test written after the code only restates it. Where a test goes and what it asserts is writing-tests.
 ---
 
 # Watch the test fail before writing the code
@@ -36,9 +36,8 @@ assertion changes only when the design changed, and the report says so.
 Restructure while the tests stay green; a refactor that needs a new expected
 value has changed behavior.
 
-The code still plays the mail version while the design describes snow. When a
-snow rule replaces a mail rule, write the snow test first, and delete the mail
-test in the commit that deletes the rule, never earlier to get to green.
+When a new rule replaces an old one, write the new rule's test first, and delete
+the old test in the commit that deletes the rule, never earlier to get to green.
 
 ## Fix a bug
 

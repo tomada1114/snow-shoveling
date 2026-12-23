@@ -1,6 +1,6 @@
 ---
 name: writing-swift
-description: Conventions every Swift file of the snow-shoveling game follows - value types, exhaustive switches, access control, where a constant lives, error handling, logging and Swift 6 concurrency across GameCore, GameRendering, GameSimulation, GamePreview and App. Use when writing or reviewing any Swift file here, when choosing between private, internal and public, when adding a log line, or when a Sendable, actor-isolation, lint or macOS-versus-iOS compile error appears.
+description: Conventions every Swift file of the game follows - value types, exhaustive switches, access control, where a constant lives, error handling, logging and Swift 6 concurrency across GameCore, GameRendering, GameSimulation, GamePreview and App. Use when writing or reviewing any Swift file here, when choosing between private, internal and public, when adding a log line, or when a Sendable, actor-isolation, lint or macOS-versus-iOS compile error appears.
 ---
 
 # Write Swift that fits this project
@@ -15,7 +15,7 @@ This skill holds what is true in every module. Load the module's own skill too:
 - Reach for a `struct` or `enum`. Use a `class` only for identity, as
   `GameStore` and SpriteKit nodes need.
 - A `switch` over an enum declared in this package lists every case and has no
-  `default`. A new tool or event then fails to compile everywhere someone has to
+  `default`. A new item or event then fails to compile everywhere someone has to
   decide about it. No lint rule checks this.
 - Comment why, not what. Comments are Japanese, like the rest of the code.
 

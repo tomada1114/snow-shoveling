@@ -71,6 +71,19 @@ class CheckDocsTest(unittest.TestCase):
         self.write(".agents/skills/scooping/SKILL.md", SKILL.replace("name:", "model: x\nname:"))
         self.assert_problem("frontmatter")
 
+    def test_skill_must_not_mention_the_games_documents(self):
+        self.write(".agents/skills/scooping/SKILL.md", SKILL + "Read `docs/design.md` first.\n")
+        self.assert_problem("スキルは docs/ を参照しない")
+
+    def test_skill_links_stay_among_skills(self):
+        self.write(".agents/skills/scooping/SKILL.md", SKILL + "[x](../../../AGENTS.md)\n")
+        self.assert_problem("スキルの外へのリンク")
+
+    def test_skill_may_link_to_its_own_reference(self):
+        self.write(".agents/skills/scooping/references/more.md", "# More\n")
+        self.write(".agents/skills/scooping/SKILL.md", SKILL + "[x](references/more.md)\n")
+        self.assertEqual(check(self.root), [])
+
     def test_broken_evals(self):
         self.write(".agents/skills/scooping/evals/evals.json", "[]")
         self.assert_problem("evals.json の形が違う")

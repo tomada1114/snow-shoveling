@@ -1,6 +1,6 @@
 ---
 name: writing-tests
-description: Write or review one test of the snow-shoveling game and put it in the right place - GameCore rules, layout, the auto-player, a rendering scenario, the Simulator or the device; expected values from the design tables, boundary cases for load, strength, bonuses and prices, fakes instead of mocks, save fixtures, and what makes a test worthless. Use when adding, reviewing or repairing a test, when a test is flaky, when a save fixture fails, or when checking pacing and prices. The order of work is tdd.
+description: Write or review one test of a game and put it in the right place - GameCore rules, layout, the auto-player, a rendering scenario, the Simulator or the device; where expected values come from, boundary cases, fakes instead of mocks, save fixtures, and what makes a test worthless. Use when adding, reviewing or repairing a test, when a test is flaky, when a save fixture fails, or when checking pacing and prices. The order of work is tdd.
 ---
 
 # A test that can catch the bug
@@ -13,10 +13,10 @@ it goes and whether it is any good. Run `just test` (seconds, on the Mac) or
 
 | What could break | Where to catch it |
 | --- | --- |
-| A weight, a price, a place being cleared, a save | `GameCoreTests`: `GameState` with a fixed seed and commands |
+| A score, a price, a level being cleared, a save | `GameCoreTests`: `GameState` with a fixed seed and commands |
 | A threshold between "almost" and "did it" | `GameCoreTests`, at the boundary and just below it |
 | Where something sits, what a point hits | `GameRenderingTests`: the layout type with numbers |
-| Pacing, time between purchases, leftover money | `GameSimulationTests`: `AutoPlayer` over a whole district |
+| Pacing, time between purchases, leftover money | `GameSimulationTests`: `AutoPlayer` over a whole stage |
 | Something left on screen, a motion ending in the wrong place | A [rendering scenario](../verifying-rendering/SKILL.md) |
 | Safe areas, SwiftUI overlays, suspend and resume | Simulator ([checking-ios-builds](../checking-ios-builds/SKILL.md)) |
 | Feel, reach, frame rate, heat | The owner on a device |
@@ -25,31 +25,30 @@ If a rule can only be checked in a scene, it is in the wrong module.
 
 ## Expected values come from outside the code
 
-Work the number out by hand from the
-[game design](../../../docs/product/game-design.md). Clearing 10 kg of heavy
-snow pays 30 yen. A test that computes `weight * price * bonus` agrees with the
-same mistake in the code.
+Work the number out by hand from the approved rule: three hits at 40 coins with
+a 1.5 times bonus pay 180. A test that computes `hits * coins * bonus` agrees
+with the same mistake in the code.
 
 Give a behavior test its own small world: copy `Tuning.starting` and shrink it.
-Keep the check that shipped values match the design table separate, in
+Keep the check that shipped values match the specification separate, in
 `TuningTests`. Then a price change breaks one test, not thirty.
 
 ## Cases to sweep
 
-- Load: just under full, exactly full, still dragging when full, releasing an
-  empty tool.
-- Strength: snow thinner than one pass; heavy snow when strength is below its
-  hardness, which still loses the minimum.
-- Bonus: just below and exactly at each multiple of the tool's starting load,
-  which upgrades do not move.
-- Money: one yen short, exactly enough, the same purchase twice, the last step.
-- Place: just above and just below the share where the rest slides off, input
-  after it is cleared, the last throw of the town.
+- A limit: just under, exactly at, still pushing past it, and releasing with
+  nothing gathered.
+- A threshold or bonus: just below and exactly at each step, and whether an
+  upgrade moves it.
+- Money: one short, exactly enough, the same purchase twice, the last step.
+- An ending: just above and just below the condition, input after it is over,
+  the last action of the whole game.
+- One gesture sent whole and the same gesture sent in pieces.
 - After a refused command, the state is unchanged and no event is returned.
 
-On every change to scooping or throwing, also check the promises: the remaining
-weight never rises, snow in the cells and on the tool adds up to it, bonuses
-change money only, and the game can always be finished.
+On every rule change, also check what the game promises at all times. Write each
+promise as an invariant over a long seeded run: totals equal the sum of their
+parts, a value that must only fall never rises, and the game can always be
+finished.
 
 For pacing, print `AutoPlayer.Report` and read it as well as asserting: a run
 can stay inside its length while everything is bought in the first half. Look at
@@ -58,8 +57,8 @@ several seeds. It measures a scripted player, not a person.
 ## House style
 
 - Swift Testing, named as a sentence in backticks that states the behavior:
-  ``func `a full tool stops cutting snow`()``. Suites name the type and the
-  subject: `@Suite("GameState — scooping")`.
+  ``func `a full inventory refuses another item`()``. Suites name the type and the
+  subject: `@Suite("GameState — inventory")`.
 - One behavior per test. Put variations in `@Test(arguments:)`.
 - Import the module without `@testable`. Files sit in the folder matching the
   code under test.

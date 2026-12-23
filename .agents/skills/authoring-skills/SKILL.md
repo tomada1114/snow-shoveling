@@ -1,33 +1,42 @@
 ---
 name: authoring-skills
-description: Add, change, split or remove a project skill of the snow-shoveling game, or bring one in from another repository - what belongs in a skill rather than AGENTS.md or docs/, the frontmatter, symlink, table row and evals each one needs, and how to adapt a borrowed skill instead of copying it. Use when editing anything under .agents/skills/, when a skill never fires or repeats another, or when just check-docs reports a skill problem.
+description: Add, change, split or remove a project skill, or bring one in from another repository - what belongs in a skill rather than in AGENTS.md or the game's own documents, how to keep it usable in the next game unchanged, and the frontmatter, symlink, table row and evals each one needs. Use when editing anything under .agents/skills/, when a skill never fires or repeats another, or when just check-docs reports a skill problem.
 ---
 
 # Keep each skill worth loading
 
 ## Decide where the text belongs
 
+Skills and `AGENTS.md` are copied unchanged into the next iOS game. Anything true
+of one game only would be wrong there.
+
 | Text | Home |
 | --- | --- |
-| What the game is, its numbers and decisions | `docs/`. A skill links to it |
+| What this game is: its name, numbers, look, decisions, own types | The game's documents, never a skill |
 | A rule every task needs, or a permission | `AGENTS.md` |
-| How to do one kind of recurring work here | A skill |
+| How to do one kind of recurring work in any such game | A skill |
 | Detail only some of that work needs | That skill's `references/`, linked with when to read it |
 
-This repository has no `.claude/rules/`. State a rule in one place and link to
-it. Extend a skill whose subject already covers the new text before starting
-another.
+A skill stands on its own. It does not link to the game's documents, and it stays
+correct when they are absent. It may name the shared conventions: the modules
+(GameCore, GameRendering, GameSimulation, GamePreview, App), the types every game
+here has, and the `just` recipes. Links go only to other skills and to its own
+references.
+
+Test a sentence by imagining a puzzle game and a shooter. If it is false or odd in
+one of them, move it out or state the general rule behind it. Take examples from
+ordinary game vocabulary: coins, levels, hits, upgrades.
+
+State a rule in one place and link to it. Extend a skill whose subject already
+covers the new text before starting another. There is no `.claude/rules/`.
 
 ## Bring one in from another repository
 
 Take the reasoning, not the page. For each instruction ask what mistake it
-prevented there and whether this game can make that mistake now.
+prevented there and whether a game built this way can make that mistake.
 
 1. Drop what depends on a tool, module, check or team that does not exist here.
-   Another Swift app's rules on repositories, localization or coverage floors
-   are not this game's rules.
-2. Rewrite the rest around this game's own cases: scooping, loads, yen, places,
-   replayed input, saves.
+2. Rewrite the rest around replayed input, tuning values, scenes and saves.
 3. Fold it into an existing skill where one owns the subject.
 4. Leave out anything whose time has not come, and say so in the report.
 
@@ -54,6 +63,7 @@ three; search for its name afterwards.
 
 ## Self-check
 
-Run `just check-docs`. It checks wiring and links, not whether the skill helps.
-Read the description beside the others for overlap, and say whether you tried
-the evals or only wrote them.
+Run `just check-docs`. It checks wiring and that links stay among the skills, not
+whether the skill helps. Search the skill for the game's own words. Read the
+description beside the others for overlap, and say whether you tried the evals or
+only wrote them.

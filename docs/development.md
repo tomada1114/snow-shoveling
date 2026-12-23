@@ -16,7 +16,7 @@ iOS アプリと Mac の検査が、同じルール（GameCore）、同じシー
 
 ## 描画検査（GamePreview）
 
-`Packages/YukikakiKit` で実行する。`just` のレシピは同じ物を呼ぶ。
+`Packages/GameModules` で実行する。`just` のレシピは同じ物を呼ぶ。
 
 ```sh
 swift run GamePreview still <出力先.png> [幅x高さ]    # 最初の画面を 1 枚
@@ -27,8 +27,8 @@ swift run GamePreview list                             # シナリオの名前
 
 シナリオは、乱数の種と画面の大きさを固定し、1/60 秒ずつ時刻を進めながら、アプリと同じ `GameScene.pointerDown/Moved/Up` に操作を送る。途中で 3 つを照らし合わせる。
 
-- **状態**: `GameStore.state` の残りの重さや円
-- **ノード**: 道具の位置、飛んでいく途中の雪の数
+- **状態**: `GameStore.state` の値
+- **ノード**: 位置と、飛んでいく途中の物の数
 - **画素**: 描いた画像の決まった点の色
 
 画像は `<シナリオ名>-<フレーム番号>-<ラベル>.png` で残る。失敗すると、シナリオ名とフレーム番号を出して非ゼロで終わる。直したら同じシナリオを走らせ直す。シナリオの足し方は [verifying-rendering](../.agents/skills/verifying-rendering/SKILL.md)。

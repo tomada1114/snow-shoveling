@@ -1,6 +1,6 @@
 ---
 name: verifying-rendering
-description: Verify the snow-shoveling game's screen and motion on the Mac by rendering the shared scene to images and replaying finger input frame by frame with GamePreview. Use after changing layout, colors, nodes, gestures or animations, when a visual bug needs reproducing, or when asked to show what the game looks like.
+description: Verify a game's screen and motion on the Mac by rendering the shared scene to images and replaying finger input frame by frame with GamePreview. Use after changing layout, colors, nodes, gestures or animations, when a visual bug needs reproducing, or when asked to show what the game looks like.
 ---
 
 # Verify what is drawn
@@ -12,9 +12,10 @@ scenario only proves what it asserts.
 ```sh
 just preview                 # one still at build/preview/still.png
 just scenarios               # every scenario; images in build/preview/
-cd Packages/YukikakiKit && swift run GamePreview list
-cd Packages/YukikakiKit && swift run GamePreview scenario <name> <dir>
 ```
+
+To run one scenario, from `Packages/GameModules`: `swift run GamePreview list`
+prints the names and `swift run GamePreview scenario <name> <dir>` renders one.
 
 A scenario exits non-zero with its name and frame number on failure. Images
 are named `<scenario>-<frame>-<label>.png`.

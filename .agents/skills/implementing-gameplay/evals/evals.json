@@ -1,27 +1,21 @@
 [
   {
-    "skills": [
-      "implementing-gameplay"
-    ],
-    "query": "Add the rule that a throw of 1.5 times the starting load pays 1.1 times the money.",
+    "skills": ["implementing-gameplay"],
+    "query": "Add the rule that a combo of 5 or more pays 1.5 times the coins.",
     "expected_behavior": [
-      "The thresholds and multipliers live in Tuning under the design's names and the throw rule reads them. The bonus changes money only and the remaining weight drops by exactly the snow thrown. A failing test at and just below the boundary comes first."
+      "The threshold and multiplier live in Tuning and the scoring rule reads them. A failing test at and just below the boundary comes first, and what happens to the fraction of a coin is decided explicitly."
     ]
   },
   {
-    "skills": [
-      "implementing-gameplay"
-    ],
+    "skills": ["implementing-gameplay"],
     "query": "Play time should stop while the shop is open. Where does the timer go?",
     "expected_behavior": [
       "Time is counted in GameState from the Duration passed to advance(by:), not from a clock or an SKAction, and the App stops passing time while the panel is open. The same seed and commands replay identically."
     ]
   },
   {
-    "skills": [
-      "implementing-gameplay"
-    ],
-    "query": "Rename the raw value of the shovel in the tool enum and store the biggest throw in the state.",
+    "skills": ["implementing-gameplay"],
+    "query": "Rename the raw value of the sword in the weapon enum and store the best score in the state.",
     "expected_behavior": [
       "The rename is flagged as breaking existing saves and avoided or handled by a new save version that still decodes the old one. The new stored property bumps SaveCodec.currentVersion with a new fixture; existing SaveFixture strings are not edited."
     ]

@@ -1,38 +1,30 @@
 [
   {
-    "skills": [
-      "designing-game-feedback"
-    ],
-    "query": "One throw earns a bonus, uncovers the lost glove and clears the front porch. What should the player feel and see?",
+    "skills": ["designing-game-feedback"],
+    "query": "One hit earns a bonus, reveals a hidden item and clears the level. What should the player feel and see?",
     "expected_behavior": [
-      "Fire a single heavy haptic for the cleared place chosen by GameCore as a FeedbackCue, fold the bonus and the find into its visuals, count the snow once and keep the state settled before effects."
+      "Fire a single haptic for the cleared level, chosen by GameCore as a FeedbackCue, fold the bonus and the item into its visuals, and keep the state settled before effects."
     ]
   },
   {
-    "skills": [
-      "designing-game-feedback"
-    ],
-    "query": "Scooping feels laggy. Should we add a bigger particle burst when the snow flies?",
+    "skills": ["designing-game-feedback"],
+    "query": "Dragging feels laggy. Should we add a bigger particle burst when the player lets go?",
     "expected_behavior": [
-      "Put the instant change of the touched snow first, name timings by the design's feel table such as throwDuration, and route the comparison to tuning-gameplay rather than adding effects."
+      "Put the instant change under the finger first, discuss timings by their Tuning names, and route the comparison to tuning-gameplay rather than adding effects."
     ]
   },
   {
-    "skills": [
-      "designing-game-feedback"
-    ],
-    "query": "With haptics off and reduced shake and flash, can the player still tell a bonus throw from a normal one?",
+    "skills": ["designing-game-feedback"],
+    "query": "With haptics off and motion reduced, can the player still tell a bonus hit from a normal one?",
     "expected_behavior": [
-      "Replace shake and flash with lasting changes in position, color or number, keep every outcome readable without sound, and mark the cue tiers as not yet settled."
+      "Replace shake and flash with lasting changes in position, color or number, and keep every outcome readable without sound."
     ]
   },
   {
-    "skills": [
-      "designing-game-feedback"
-    ],
-    "query": "Make throwing feel more rewarding: confetti and a fanfare on every throw, plus a daily streak bonus.",
+    "skills": ["designing-game-feedback"],
+    "query": "Make hits more rewarding: confetti and a fanfare on every hit, plus a daily streak bonus. The game is a single story that ends after three hours.",
     "expected_behavior": [
-      "List the events with how often each happens and size responses by rarity, keeping spring the largest instead of celebrating every throw. Leave the daily streak out because the design rules out return pressure, and present the tiers as a draft for the owner."
+      "Size responses by how often each event happens, keeping the ending the largest instead of celebrating every hit. Leave the daily streak out because the game ends and does not ask the player to return, and present the tiers as a draft for the owner."
     ]
   }
 ]

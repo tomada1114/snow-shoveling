@@ -1,11 +1,11 @@
 ---
 name: checking-ios-builds
-description: Build the snow-shoveling game (春まで雪かき) for iOS, check it in Simulator and prepare it for the owner's iPhone. Use when GameRendering or the App changes, when a change touches safe areas, SwiftUI overlays, tap targets or suspend and resume, or when handing a build to the owner.
+description: Build the game for iOS, check it in Simulator and prepare it for the owner's iPhone. Use when GameRendering or the App changes, when a change touches safe areas, SwiftUI overlays, tap targets or suspend and resume, or when handing a build to the owner.
 ---
 
 # Check the game on iOS
 
-`just build` regenerates `HaruMadeYukikaki.xcodeproj` with xcodegen and builds
+`just build` regenerates the Xcode project with xcodegen and builds
 for the iOS Simulator without signing. The project is generated and untracked;
 edit `project.yml` instead. Run `just build` after changing GameRendering or
 `App/`, because a passing `swift build` on the Mac does not prove the iOS
@@ -28,7 +28,6 @@ to see it.
 
 ## Hand off to the iPhone
 
-Signing and transfer to a physical iPhone have no prepared procedure yet.
 Ask the owner before signing, choosing a team or installing on a device.
 Leave touch feel, haptics, frame rate and heat to the owner.
 

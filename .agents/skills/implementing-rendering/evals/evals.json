@@ -1,27 +1,21 @@
 [
   {
-    "skills": [
-      "implementing-rendering"
-    ],
+    "skills": ["implementing-rendering"],
     "query": "Add the shop button and the list of upgrades you can buy.",
     "expected_behavior": [
       "The upgrade list is a SwiftUI screen in App/ observing GameStore, while anything that must stay visible during play is a SpriteKit node. Purchases go through a Command, not through the view. GameRendering does not import SwiftUI."
     ]
   },
   {
-    "skills": [
-      "implementing-rendering"
-    ],
-    "query": "Scooping (drag to load snow, release to throw it) needs touch handling.",
+    "skills": ["implementing-rendering"],
+    "query": "Aiming (drag to aim, release to shoot) needs touch handling.",
     "expected_behavior": [
-      "Input arrives through the pointer methods in scene coordinates, the snow under the thumb changes immediately, and Commands carry no screen coordinates. Any threshold is a tested function in GameCore reading Tuning. A scenario replays the gesture."
+      "Input arrives through the pointer methods in scene coordinates, the aim changes under the finger immediately, and Commands carry game units rather than screen points. Any threshold is a tested function in GameCore reading Tuning. A scenario replays the gesture."
     ]
   },
   {
-    "skills": [
-      "implementing-rendering"
-    ],
-    "query": "After loading a save the screen shows snow from the previous game for a moment. Fix it.",
+    "skills": ["implementing-rendering"],
+    "query": "After loading a save the screen shows pieces from the previous game for a moment. Fix it.",
     "expected_behavior": [
       "The fix makes the scene lay out from store.state without relying on events, reusing or retiring stale nodes, and a scenario or test covers a state swapped without events."
     ]

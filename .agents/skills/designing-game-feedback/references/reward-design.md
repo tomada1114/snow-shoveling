@@ -1,66 +1,67 @@
-# Reward design for the snow-shoveling game
+# Reward design
 
 How to decide which moments get a response, how large, and which reward
-mechanics fit this game. The sizes here are a starting draft; the owner
-settles them by playing.
+mechanics fit a game. The sizes here are a starting draft; the owner settles
+them by playing.
 
-## What the game promises
+## What a reward is for
 
-Every touch makes progress, the remaining weight never rises, and the game
-ends in two to three hours. There is no failure, no timer and nothing to
-lose. A reward here acknowledges what the thumb just did; it is never a
-payment that becomes the reason to keep going, and never pressure.
+A reward acknowledges what the player just did. It is not a payment that becomes
+the reason to keep going, and it is not pressure to come back. Check each idea
+against what the game promises: whether it can be failed, whether it ends, and
+whether it asks the player to return on a schedule.
 
 ## Size a response by how rare the event is now
 
-A response the player can fully predict stops carrying news, so the same
-effect on every event fades. Reserve larger responses for rarer events.
+A response the player can fully predict stops carrying news, so the same effect
+on every event fades. Reserve larger responses for rarer events.
 
-| Tier | Events in this game | Response |
+| Tier | Typical events | Response |
 | --- | --- | --- |
-| 1 | Snow cut under the thumb; an ordinary throw | Within 200 ms: the snow leaves, a short sound, a light haptic. Never delays the next touch |
-| 2 | A throw with a bonus, a find under the snow, a purchase | A richer sound (an extra note, a higher pitch), stronger motion, the money gained shown as a number |
-| 3 | A place cleared, a new tool | A moment the screen gives way to, a second or two, skippable by touch |
-| 4 | A district finished (five times) and the last throw that brings spring | The largest moments of the game; the uncovered ground is the reward, so hold on it |
+| 1 | The basic action, many times a minute | Within 200 ms: the thing touched changes, a short sound, a light haptic. Never delays the next touch |
+| 2 | A bonus, a find, a purchase | A richer sound (an extra note, a higher pitch), stronger motion, the gain shown as a number |
+| 3 | A level cleared, a new tool or ability | A moment the screen gives way to, a second or two, skippable by touch |
+| 4 | A chapter finished, the ending | The largest moments of the game. Hold on what the player accomplished |
 
 Rules that keep the tiers meaningful:
 
-- **Rarity is measured at the current stage.** A one-ton throw is rare in
-  district 1 and constant in district 4. As tools grow, move an event down a tier
-  instead of letting tier 2 fire every second.
-- **Aggregate at high rates.** While the thumb keeps cutting snow, one sound and one
-  haptic per gesture or per short window, with pitch or density standing for
-  the amount. One sound per cut becomes noise and hides the next tier.
-- **Escalate within a gesture, not over the session.** A drag that keeps
-  going may rise in pitch; the thousandth throw of the day earns nothing.
-- **Sound, motion and haptic start on the same frame** as the snow's change.
-  Apart by more than roughly a tenth of a second they read as two events.
-- **An effect, once introduced, fires every time.** A missing expected
-  response registers as something going wrong.
-- **Say what was done.** "42 kg, +42 yen" is information; a
-  generic "Great!" is a prize.
-- **Leave room.** District 5 has to feel bigger than district 1. Spend the large
-  effects late.
+- **Rarity is measured at the current stage.** A big hit is rare in the first
+  chapter and constant in the last. As the player grows, move an event down a
+  tier instead of letting tier 2 fire every second.
+- **Aggregate at high rates.** During a continuous gesture, use one sound and one
+  haptic per gesture or per short window, with pitch or density standing for the
+  amount. One sound per unit becomes noise and hides the next tier.
+- **Escalate within a gesture, not over the session.** A long combo may rise in
+  pitch; the thousandth hit of the day earns nothing.
+- **Sound, motion and haptic start on the same frame** as the change they
+  describe. Apart by more than roughly a tenth of a second they read as two
+  events.
+- **An effect, once introduced, fires every time.** A missing expected response
+  registers as something going wrong.
+- **Say what was done.** "12 hits, +120 coins" is information; a generic "Great!"
+  is a prize.
+- **Leave room.** The last chapter has to feel bigger than the first. Spend the
+  large effects late.
 
-## Mechanics, checked against the promise
+## Mechanics
 
-| Mechanic | Here | Why |
+| Mechanic | Use it when | Watch for |
 | --- | --- | --- |
-| Hit sound and motion on the touched snow | Use; the base layer | Everything else rests on it |
-| Rolling counter | Use for the remaining weight and money | Shows the size of a gain; one roll per throw (`counterRollDuration`) |
-| Anticipation before a payoff | Use for the load growing on the tool | The build must stay visible without delaying input |
-| Escalation within one gesture | Use for a long scoop | Gives a sense of getting better at the gesture |
-| Occasional small surprise | Use sparingly: the finds under the snow | Unpredicted extras stay fresh only in small doses, and must not become the goal |
-| Progress made visible | Use: the remaining weight, the ground showing through, the map | The end is always in sight and never moves back |
-| Personal record | Only on the result card (play time, biggest throw) | A fact about the finished game, not a target during it |
-| Day streaks, daily rewards, login bonuses | Leave out | The design rules out idle and return pressure; the game is finished once |
-| Timers, lives, loss on a miss | Leave out | There is no failure in this game |
+| Hit sound and motion on the touched thing | Always; the base layer | Everything else rests on it |
+| Rolling counter | A gain's size matters | One roll per action, or the number never rests |
+| Anticipation before a payoff | Something builds up under the finger | It must not delay input |
+| Escalation within one gesture | A gesture can be done better or longer | It resets, so it is never a loss |
+| Occasional small surprise | The basic action is already satisfying | In small doses; it must not become the goal |
+| Progress made visible | The game has an end or a level has one | A goal that moves away breaks it |
+| Personal record | A run is repeatable, or on a final result card | During a one-time game it turns play into a test |
+| Timers, lives, loss on a miss | Failure is part of the promise | Never add them only to create pressure |
+| Day streaks, daily rewards, login bonuses | The game is meant to be a daily habit, and the owner chose that | They punish absence. Leave them out of a game that ends |
 | Near-miss staging, loss-framed copy | Leave out | They pull a player on against their own judgment |
-| Endless variable payout | Leave out | The game has an end state, and that is the point |
+| Endless variable payout | Leave out | The payout replaces the game |
 
-A mechanic earns a place when it gives the player competence (my thumb is
-getting better), autonomy (I chose this upgrade or place) or a result worth
-sharing. One that only adds volume goes.
+A mechanic earns a place when it gives the player competence (I am getting
+better), autonomy (I chose this) or a result worth sharing. One that only adds
+volume goes.
 
 ## Why these hold
 
@@ -89,7 +90,7 @@ research, the step to a specific effect is inference.
 
 ## Reduced settings
 
-No more than three flashes a second. With "揺れと光を弱める" on, replace
-motion with a lasting change in position, color or number instead of dropping
-the feedback. Reduced motion does not mute sound, so sound has its own
-switch, and haptics theirs.
+No more than three flashes a second. With motion reduced, replace motion with a
+lasting change in position, color or number instead of dropping the feedback.
+Reduced motion does not mute sound, so sound has its own switch, and haptics
+theirs.

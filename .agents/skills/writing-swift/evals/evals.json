@@ -1,9 +1,9 @@
 [
   {
     "skills": ["writing-swift"],
-    "query": "Add the snowplow as a fifth tool case.",
+    "query": "Add the bow as a fifth weapon case.",
     "expected_behavior": [
-      "Extend every switch over the tool enum explicitly without adding a default, keep saved case names unchanged, and put the tool's numbers in Tuning."
+      "Extend every switch over the weapon enum explicitly without adding a default, keep saved case names unchanged, and put the weapon's numbers in Tuning."
     ]
   },
   {

@@ -1,29 +1,23 @@
 [
   {
-    "skills": [
-      "tuning-gameplay"
-    ],
-    "query": "I always buy load first; width feels pointless. What should we change?",
+    "skills": ["tuning-gameplay"],
+    "query": "I always buy power first; range feels pointless. What should we change?",
     "expected_behavior": [
-      "Tie it to open question 7, change one value in Tuning.swift with a predicted difference, compare with the auto-player under the same seed and leave the feel judgment to the owner on device."
+      "State the question being answered, change one value in Tuning with a predicted difference, compare with the auto-player under the same seed and leave the feel judgment to the owner on device."
     ]
   },
   {
-    "skills": [
-      "tuning-gameplay"
-    ],
-    "query": "Throws feel slow. Cut every timing in half?",
+    "skills": ["tuning-gameplay"],
+    "query": "Attacks feel slow. Cut every timing in half?",
     "expected_behavior": [
-      "Pick one Tuning.Feel value, compare just scenarios frames from identical inputs, update the game-design table in the same change and return the original value and how to restore it."
+      "Find out which delay is felt, pick one Tuning value, compare just scenarios frames from identical inputs, and return the original value and how to restore it."
     ]
   },
   {
-    "skills": [
-      "tuning-gameplay"
-    ],
-    "query": "The back garden drags on between purchases. Lower all the prices?",
+    "skills": ["tuning-gameplay"],
+    "query": "Level 2 drags on between purchases. Lower all the prices?",
     "expected_behavior": [
-      "Link it to open question 5, measure gaps with nothing affordable and leftover money with the auto-player before and after a single change, and keep the result provisional until the owner plays it."
+      "Measure gaps with nothing affordable and leftover money with the auto-player before and after a single change, and keep the result provisional until the owner plays it."
     ]
   }
 ]

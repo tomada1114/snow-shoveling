@@ -1,29 +1,23 @@
 [
   {
-    "skills": [
-      "designing-gameplay"
-    ],
-    "query": "Right after buying the shovel, the player can afford one step of width, load or strength. Is that a real choice?",
+    "skills": ["designing-gameplay"],
+    "query": "After the first boss the player can afford one step of speed, range or power. Is that a real choice?",
     "expected_behavior": [
-      "Frame the moment in the player's words using only what the screen, shop and map show, compare the three as ways to earn at the same price, including heavy snow in front of the garage, and judge prices by seconds of income at that point."
+      "Frame the moment in the player's words using only what the screens show, name the situation where each option is best, and compare finishing times when each one is favored."
     ]
   },
   {
-    "skills": [
-      "designing-gameplay"
-    ],
-    "query": "Add an upgrade that gives +10% money per level and can be bought forever, so late game always has something to buy.",
+    "skills": ["designing-gameplay"],
+    "query": "Add an upgrade that gives +10% coins per level and can be bought forever, so late game always has something to buy.",
     "expected_behavior": [
-      "Decline it because the design rules out endless purchases and every upgrade must be a way of playing, and propose a change to the steps or prices of width, load or strength instead."
+      "Point out that it adds purchases without a decision and check it against the game's promises and left-out list, then propose changing the steps or prices of existing upgrades first."
     ]
   },
   {
-    "skills": [
-      "designing-gameplay"
-    ],
-    "query": "What if it snows a little every few minutes, to create some pressure?",
+    "skills": ["designing-gameplay"],
+    "query": "Our game promises you can never lose progress. What if enemies steal a few coins, to create some pressure?",
     "expected_behavior": [
-      "Reject it because the remaining weight never rises and the game has no failure or time limit, cite the table of things left out, and keep any risk to time spent on a harder place."
+      "Decline or reshape the idea because it breaks a stated promise, name that promise, and offer a risk that costs only what the game allows, such as time."
     ]
   }
 ]

@@ -19,7 +19,6 @@ just check     # lint、テスト、描画検査、iOS ビルド
 
 | 知りたいこと | 読む場所 |
 | --- | --- |
-| 何を作るか（ルール、道具と強化、値段、終わり方、入れない物） | [ゲームの設計](docs/product/game-design.md) |
-| まだ決まっていない点、遊んで確かめる点 | [遊んで確かめる点](docs/product/open-questions.md) |
-| 構成、コマンド、変更ごとの確認、エージェントとの約束 | [AGENTS.md](AGENTS.md) |
-| Mac での検査のしくみ、Simulator と実機の使いどころ | [開発と動作確認](docs/development.md) |
+| どんなゲームか。設計、未決定の点、作りの案内 | [docs/README.md](docs/README.md) |
+| コマンド、構成、変更ごとの確認、エージェントとの約束 | [AGENTS.md](AGENTS.md) |
+| これから作る物 | [GitHub の issue](https://github.com/tomada1114/snow-shoveling/issues) |

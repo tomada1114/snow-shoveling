@@ -4,7 +4,8 @@
 使い方: python3 scripts/check_docs.py [リポジトリの場所]
 
 見る物: 相対リンクと見出しへのリンク、スキルの frontmatter、
-.claude/skills の symlink、AGENTS.md のスキル一覧、evals の形。
+.claude/skills の symlink、AGENTS.md のスキル一覧、evals の形、
+スキルが docs/ やスキルの外のファイルを参照していないこと。
 文書どうしの数字の食い違いは見つけられない。
 """
 
@@ -65,6 +66,23 @@ def check_links(root):
                 elif fragment and linked.suffix == ".md":
                     if fragment not in anchors(linked.read_text(encoding="utf-8")):
                         yield f"{where}: 見出しが無い: {target}"
+
+
+def check_independence(root):
+    """スキルは次のゲームにそのままコピーするので、このゲームの文書に頼らせない。"""
+    source = (root / ".agents" / "skills").resolve()
+    for path in sorted(source.rglob("*.md")):
+        for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+            where = f"{path.relative_to(root)}:{number}"
+            if "docs/" in line:
+                yield f"{where}: スキルは docs/ を参照しない"
+                continue
+            for _, target in LINK.findall(line):
+                name = unquote(target).partition("#")[0]
+                if re.match(r"[a-z][a-z0-9+.-]*:", target, re.I) or not name:
+                    continue
+                if not (path.parent / name).resolve().is_relative_to(source):
+                    yield f"{where}: スキルの外へのリンク: {target}"
 
 
 def frontmatter(text):
@@ -139,7 +157,7 @@ def check_evals(path, name, label):
 
 
 def check(root):
-    return [*check_links(root), *check_skills(root)]
+    return [*check_links(root), *check_independence(root), *check_skills(root)]
 
 
 def main(arguments):

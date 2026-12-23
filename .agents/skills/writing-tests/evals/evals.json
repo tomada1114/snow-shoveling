@@ -1,7 +1,7 @@
 [
   {
     "skills": ["writing-tests"],
-    "query": "Check whether district 1 really takes about 10 minutes with the current prices.",
+    "query": "Check whether the first stage really takes about 10 minutes with the current prices.",
     "expected_behavior": [
       "Run the AutoPlayer in GameSimulation with fixed seeds and report play time and money as numbers, stating that it measures a scripted policy and that feel still needs the owner on a device."
     ]
@@ -15,9 +15,9 @@
   },
   {
     "skills": ["writing-tests"],
-    "query": "Add tests for the money one throw of heavy snow pays.",
+    "query": "Add tests for the coins a critical hit pays.",
     "expected_behavior": [
-      "Test GameState without a scene, with hand-written expected yen from the design tables on both sides of each bonus bound, and never recompute the money with the implementation's formula."
+      "Test GameState without a scene, with hand-written expected coins on both sides of each threshold, and never recompute the payment with the implementation's formula."
     ]
   }
 ]

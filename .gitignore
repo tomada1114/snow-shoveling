@@ -15,7 +15,7 @@ build/
 mise.local.toml
 .mise.local.toml
 
-# 手元だけで持つ作業チケット（GitHub Issue の代わり）
+# 手元だけで持つ、古い作業票（今の作業は GitHub の issue）
 .local-tickets/
 
 # OS
