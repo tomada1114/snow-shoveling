@@ -74,5 +74,6 @@ Simulator のメモリが足りなくなったら、[SimSlim](https://github.com
 
 - `scripts/lint.sh` を、`just lint`、git の pre-commit hook、CI が共用する。hook は `just install` で有効になる。
 - CI（`.github/workflows/ci.yml`）は、lint、テストと描画検査、iOS ビルドを走らせ、描画検査の画像を成果物として残す。workflow の危ない書き方は zizmor が見る。これは CI だけにあり、`just check` には入らない。
-- Mac が要る確認は 1 つの job にまとめ、GitHub の `xcode-27` ランナーで走らせる。空きが無いと、15 分待って `The job was not acquired by Runner` で落ちる。コードの失敗ではないので、時間を置いて走らせ直す。
+- Mac が要る確認は 1 つの job にまとめ、GitHub の `xcode-27` ランナーで走らせる。GitHub の Mac は空きが足りないことがあり、15 分待っても割り当てられないと、始まる前に `The job was not acquired by Runner` で打ち切られる。こちらの同時実行の上限とは別の話で、`macos-26` でも起きる。
+- 打ち切られただけの run は、`.github/workflows/retry-unstarted-jobs.yml` が自動で走らせ直す。最初の回を含めて 5 回まで。検査が 1 つでも落ちた run には触らない。CI が赤くても、このワークフローが動いている間は結果を待つ。5 回とも割り当てられなければ、時間を置いて `gh run rerun <番号> --failed` を実行する。
 - SwiftLint は opt-in の規則を全部有効にし、外した規則には `.swiftlint.yml` に理由を書いてある。GameCore が描画や UI の framework を import しないことは、独自規則とテストの両方で守る。

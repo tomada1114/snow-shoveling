@@ -1,0 +1,44 @@
+name: Retry Unstarted Jobs
+
+# GitHub の Mac は空きが足りないことがあり、15 分待っても割り当てられない job は、
+# 始まる前に打ち切られて CI が赤くなる。そのときだけ走らせ直す。検査の失敗は走らせ直さない。
+# 見分け方と回数は scripts/retry_unstarted_jobs.py にある。
+
+on:
+  # 走っている run の中からは走らせ直せないので、終わった合図で動かす。この合図は書き込みの
+  # 権限で動くため、pull request のコードは取り出さない。動かすのは main にあるスクリプトだけで、
+  # 受け取る値は run の番号だけ。
+  workflow_run: # zizmor: ignore[dangerous-triggers]
+    workflows: [CI]
+    types: [completed]
+
+permissions: {}
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  retry:
+    name: Retry Unstarted Jobs
+    # 2 回目からはスクリプトが続けて見ているので、1 回目の終わりにだけ動かす。
+    if: >-
+      github.event.workflow_run.run_attempt == 1 &&
+      contains(fromJSON('["failure", "cancelled"]'), github.event.workflow_run.conclusion)
+    runs-on: ubuntu-24.04
+    # 15 分の空き待ちが 4 回と、最後に始まった job の 30 分が入る長さ。
+    timeout-minutes: 120
+    permissions:
+      actions: write # 走らせ直す
+      checks: read # 打ち切りの理由の注釈を読む
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Rerun the jobs that never got a runner
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+        run: python3 scripts/retry_unstarted_jobs.py "$GITHUB_REPOSITORY" "$RUN_ID"
