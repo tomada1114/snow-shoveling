@@ -12,10 +12,9 @@ scenario only proves what it asserts.
 ```sh
 just preview                 # one still at build/preview/still.png
 just scenarios               # every scenario; images in build/preview/
+just scenario-names          # the names
+just scenario <name>         # one scenario, while working on it
 ```
-
-To run one scenario, from `Packages/GameModules`: `swift run GamePreview list`
-prints the names and `swift run GamePreview scenario <name> <dir>` renders one.
 
 A scenario exits non-zero with its name and frame number on failure. Images
 are named `<scenario>-<frame>-<label>.png`.
