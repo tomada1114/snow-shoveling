@@ -44,7 +44,7 @@ trailing_comma:
 
 included:
   - App
-  - Packages/YukikakiKit
+  - Packages/GameModules
 
 excluded:
   - .build
@@ -61,7 +61,7 @@ custom_rules:
   # included はファイルの絶対パスへの部分一致なので、pre-commit が一時ディレクトリへ
   # 書き出した staged の木（scripts/lint.sh --staged-tree）にも同じように効く。
   no_ui_import_in_core:
-    included: 'Packages/YukikakiKit/Sources/GameCore/.+\.swift$'
+    included: 'Packages/GameModules/Sources/GameCore/.+\.swift$'
     regex: '^\s*(@[\w()]+\s+)*import\s+((typealias|struct|class|enum|protocol|let|var|func)\s+)?(SpriteKit|SwiftUI|UIKit|AppKit|Cocoa|Metal|GameplayKit|CoreGraphics|QuartzCore|AVFoundation|CoreHaptics)\b'
     message: "GameCore は描画・UI・音・触覚の framework（SpriteKit, SwiftUI, UIKit, AppKit, Cocoa, Metal, GameplayKit, CoreGraphics, QuartzCore, AVFoundation, CoreHaptics）を import しない。必要な処理は GameRendering か App に置く。"
     severity: error
@@ -69,7 +69,7 @@ custom_rules:
   # GameRendering は SpriteKit の描画だけを持ち、SwiftUI の画面は App が持つ。
   # GamePreview（Mac の CLI）が GameRendering を SwiftUI なしで描けるようにするため。
   no_swiftui_in_rendering:
-    included: 'Packages/YukikakiKit/Sources/GameRendering/.+\.swift$'
+    included: 'Packages/GameModules/Sources/GameRendering/.+\.swift$'
     regex: '^\s*(@[\w()]+\s+)*import\s+((typealias|struct|class|enum|protocol|let|var|func)\s+)?SwiftUI\b'
     message: "GameRendering は SwiftUI を import しない。SwiftUI の画面は App に置く。"
     severity: error
@@ -81,7 +81,7 @@ custom_rules:
   # 名前の前の [^\w.] で `blueprint(` やメンバー呼び出しの `.print()` は数えない。
   # (?<!func ) で `print` という名前のメソッド宣言は数えない。
   no_print_in_sources:
-    included: '(^|/)(App/[^/]+|Packages/YukikakiKit/Sources/(GameCore|GameRendering)/.+)\.swift$'
+    included: '(^|/)(App/[^/]+|Packages/GameModules/Sources/(GameCore|GameRendering)/.+)\.swift$'
     excluded: '(^|/)[A-Za-z0-9]*Tests/'
     regex: '(^|[^\w.])(?<!func )(print|debugPrint|NSLog)\s*\('
     match_kinds:

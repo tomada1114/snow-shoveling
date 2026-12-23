@@ -3,7 +3,7 @@
 # そのまま打てば同じことができる。
 
 # パッケージの場所。test・preview・scenarios はここで走らせる。
-kit := "Packages/YukikakiKit"
+kit := "Packages/GameModules"
 
 # レシピの一覧を出す
 default:

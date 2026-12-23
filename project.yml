@@ -6,8 +6,8 @@ options:
     iOS: "27.0"
   createIntermediateGroups: true
 packages:
-  YukikakiKit:
-    path: Packages/YukikakiKit
+  GameModules:
+    path: Packages/GameModules
 settings:
   base:
     SWIFT_VERSION: "6.0"
@@ -19,9 +19,9 @@ targets:
     platform: iOS
     sources: [App]
     dependencies:
-      - package: YukikakiKit
+      - package: GameModules
         product: GameCore
-      - package: YukikakiKit
+      - package: GameModules
         product: GameRendering
     settings:
       base:
