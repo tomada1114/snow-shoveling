@@ -5,6 +5,14 @@
 # パッケージの場所。test・preview・scenarios はここで走らせる。
 kit := "Packages/GameModules"
 
+# ビルドとテストは、この Mac で一度に 1 つだけ走らせる（理由は scripts/heavy.sh）。
+heavy := quote(justfile_directory() / "scripts/heavy.sh")
+
+# パッケージのビルド出力。Xcode と同じ DerivedData の下に、作業フォルダごとに分けて置く。
+# リポジトリや worktree が増えても、ウイルス対策ソフトから外す場所は DerivedData の 1 か所で済む。
+checkout_id := replace_regex(sha256(justfile_directory()), "^(.{12}).*$", "$1")
+scratch := home_directory() / "Library/Developer/Xcode/DerivedData" / ("GameModules-" + checkout_id)
+
 # レシピの一覧を出す
 default:
     @just --list
@@ -29,25 +37,25 @@ lint:
 
 # パッケージのテストを Mac 上で走らせる
 test:
-    cd {{kit}} && swift test
+    cd {{kit}} && {{heavy}} swift test --scratch-path '{{scratch}}'
 
 # FILTER に当たるテストだけを走らせる（swift test --filter）
 test-fast FILTER:
-    cd {{kit}} && swift test --filter '{{FILTER}}'
+    cd {{kit}} && {{heavy}} swift test --scratch-path '{{scratch}}' --filter '{{FILTER}}'
 
 # 代表の 1 枚を PNG に描く（OUT はリポジトリのルートからの相対パスでもよい）
 preview OUT="build/preview/still.png":
     mkdir -p "$(dirname '{{absolute_path(OUT)}}')"
-    cd {{kit}} && swift run GamePreview still '{{absolute_path(OUT)}}'
+    cd {{kit}} && {{heavy}} swift run --scratch-path '{{scratch}}' GamePreview still '{{absolute_path(OUT)}}'
 
 # 決めてある場面をすべて PNG に描き、OUT のディレクトリに書き出す
 scenarios OUT="build/preview":
     mkdir -p '{{absolute_path(OUT)}}'
-    cd {{kit}} && swift run GamePreview scenarios '{{absolute_path(OUT)}}'
+    cd {{kit}} && {{heavy}} swift run --scratch-path '{{scratch}}' GamePreview scenarios '{{absolute_path(OUT)}}'
 
-# アプリを iOS Simulator 向けにビルドする（署名なし。特定の端末は要らない）
+# アプリを iOS Simulator 向けにビルドする（署名なし。特定の端末は要らない）。Apple シリコン用だけを作る。Intel 用も含めたビルドは CI がする
 build: generate
-    xcodebuild build -project HaruMadeYukikaki.xcodeproj -scheme HaruMadeYukikaki -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO
+    {{heavy}} xcodebuild build -project HaruMadeYukikaki.xcodeproj -scheme HaruMadeYukikaki -destination 'generic/platform=iOS Simulator' ARCHS=arm64 CODE_SIGNING_ALLOWED=NO
 
 # 文書のリンクと見出し、スキルの登録を点検し、点検スクリプト自身のテストも走らせる
 check-docs:
@@ -59,4 +67,4 @@ check: check-docs lint test scenarios build
 
 # ビルドの生成物と、生成した Xcode プロジェクトを消す
 clean:
-    rm -rf .build {{kit}}/.build build DerivedData HaruMadeYukikaki.xcodeproj
+    rm -rf .build {{kit}}/.build build DerivedData HaruMadeYukikaki.xcodeproj '{{scratch}}'
