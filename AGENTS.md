@@ -101,12 +101,21 @@ Packages/GameModules/
 | 遊んだ感想から、手触り・速さ・値段を調整 | [tuning-gameplay](.agents/skills/tuning-gameplay/SKILL.md) |
 | ルール、状態、操作、セーブ、調整値の実装 | [implementing-gameplay](.agents/skills/implementing-gameplay/SKILL.md) |
 | シーン、ノード、配置、指の入力、見た目の実装 | [implementing-rendering](.agents/skills/implementing-rendering/SKILL.md) |
+| お店・設定・結果など、SwiftUI の画面 | [building-app-screens](.agents/skills/building-app-screens/SKILL.md) |
+| セーブの中身と形、設定の保存、読めないとき | [saving-progress](.agents/skills/saving-progress/SKILL.md) |
+| 振動、音、共有、通知、課金など端末の機能、許可 | [integrating-system-apis](.agents/skills/integrating-system-apis/SKILL.md) |
+| 失敗の表し方、伝え方、ログ | [designing-errors](.agents/skills/designing-errors/SKILL.md) |
 | Swift のファイルを書く、見直す | [writing-swift](.agents/skills/writing-swift/SKILL.md) |
 | ルールの追加と不具合の修正を、テストから始める | [tdd](.agents/skills/tdd/SKILL.md) |
 | テストの置き場所、期待する値、境目、自動プレイヤー、テストの見直し | [writing-tests](.agents/skills/writing-tests/SKILL.md) |
 | 画像と操作列での描画検査 | [verifying-rendering](.agents/skills/verifying-rendering/SKILL.md) |
+| カクつき、発熱、メモリ、起動の遅さ | [profiling-performance](.agents/skills/profiling-performance/SKILL.md) |
 | iOS のビルド、Simulator、実機への受け渡し | [checking-ios-builds](.agents/skills/checking-ios-builds/SKILL.md) |
-| issue を選んで、実装から PR と CI まで進める。issue を書く | [shipping-issues](.agents/skills/shipping-issues/SKILL.md) |
+| issue を書く、設計を issue に分ける、開いている issue を整える | [writing-issues](.agents/skills/writing-issues/SKILL.md) |
+| lint・hook・CI・道具の版を変える。検査が邪魔に見えたとき | [changing-gates](.agents/skills/changing-gates/SKILL.md) |
+| `project.yml`、パッケージ、ライブラリや素材の採用、Xcode の版 | [configuring-the-project](.agents/skills/configuring-the-project/SKILL.md) |
+| `scripts/`、hook、`justfile` のスクリプトを書く | [writing-repo-scripts](.agents/skills/writing-repo-scripts/SKILL.md) |
+| このリポジトリから次のゲームを始める | [starting-a-game](.agents/skills/starting-a-game/SKILL.md) |
 | スキルを足す、直す、ほかのリポジトリから取り込む | [authoring-skills](.agents/skills/authoring-skills/SKILL.md) |
 
 スキルは `.agents/skills/` で管理する（Codex はここを読む）。Claude Code 用の `.claude/skills/` には同名の symlink だけを置き、スキルを増減したら、上の表と合わせて直す。各スキルには、試し方を書いた `evals/evals.json` を付ける。スキルの本文は英語、この文書と `docs/` は日本語。`.claude/rules/` は使わない。
@@ -116,15 +125,21 @@ Packages/GameModules/
 - 本人が読む文書なので、短く平易に書く。今の姿だけを書き、変更の経緯は git に任せる。
 - 提案（【案】の印）を決定に変えるのは、本人の言葉があったときだけ。範囲がはっきりしなければ、印を残して聞く。
 - 数字や名前を変えたら、古い値でリポジトリ全体を検索し、仕様、`Tuning`、そこから計算した見積もりを同じ変更で直す。計算し直せない見積もりには、変更前の値だと書く。`just check-docs` は数字の食い違いを見つけられない。
+- 変更のたびに、読む人から見えることが変わったかを考え、変わったなら同じ変更で直す。直す所が無いのも正しい結論。
+- 動かして確かめていないコマンドや、まだ無い検査を、あるように書かない。
 - 未決定の点が決まったら、答えを仕様に書いてから、未決定の一覧から消す。残りの番号は変えない。
 
 ## commit と PR
 
 - 1 つの commit に 1 つの目的。題は英語の命令形で、何が変わるかを書く。
+- 一緒に変わる物は同じ commit に入れる。ルールとテスト、`Tuning` と仕様、セーブの形と版と `SaveFixture`、スキルと symlink と表の行。
 - 本人が書きかけの変更を混ぜない。頼まれた作業のファイルだけを、名前で選んで入れる。
+- hook に止められたら、commit はできていない。原因を直して、もう一度ふつうに commit する。
 - 公開される前提で書く。秘密のほか、個人の情報や、使用条件で配れない素材を、commit にも issue にも入れない。
 - PR には、なぜ変えるか、確かめたこと、確かめていないことを書く。見た目の変更には `just scenarios` の画像を付ける。
-- これから作る物は GitHub の issue に置く。頼まれずに着手しない。
+- PR を出す前に、差分を他人の目で読み直す。`Closes #N` は、issue の条件をすべて満たしたときだけ書く。
+- CI の結果は、最後の commit のものだけを数える。待ちや未実行は合格ではない。同じ失敗を 3 回直せなければ、止めて報告する。
+- これから作る物は GitHub の issue に置く。頼まれずに着手しない。「次の issue」と言われたら、`Depends on #N` がすべて閉じている中で番号が一番小さいものを選ぶ。
 
 ## 動作確認の分担
 

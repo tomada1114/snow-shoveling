@@ -1,0 +1,29 @@
+[
+  {
+    "skills": [
+      "starting-a-game"
+    ],
+    "query": "Start a new puzzle game from this repository.",
+    "expected_behavior": [
+      "Settle the central action, orientation, names, bundle identifier and visibility, copy the way of working unchanged, remove the old game and its save versions, and pass the checks before the first feature."
+    ]
+  },
+  {
+    "skills": [
+      "starting-a-game"
+    ],
+    "query": "I copied the repository but the old title still shows somewhere.",
+    "expected_behavior": [
+      "Search tracked files and file names for every spelling, including the project settings, recipes and CI."
+    ]
+  },
+  {
+    "skills": [
+      "starting-a-game"
+    ],
+    "query": "Keep the old bundle identifier so I don't have to set it up again.",
+    "expected_behavior": [
+      "Decline, because installs and saves of the two games would collide, and ask for a new identifier."
+    ]
+  }
+]

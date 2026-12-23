@@ -27,6 +27,10 @@ Test a sentence by imagining a puzzle game and a shooter. If it is false or odd 
 one of them, move it out or state the general rule behind it. Take examples from
 ordinary game vocabulary: coins, levels, hits, upgrades.
 
+Leave out a procedure that a capable model follows well without help, such as the
+order of git and pull request commands. What stays is what it cannot know or would
+get wrong: a decision, a limit, a trap met here.
+
 State a rule in one place and link to it. Extend a skill whose subject already
 covers the new text before starting another. There is no `.claude/rules/`.
 
@@ -38,7 +42,7 @@ prevented there and whether a game built this way can make that mistake.
 1. Drop what depends on a tool, module, check or team that does not exist here.
 2. Rewrite the rest around replayed input, tuning values, scenes and saves.
 3. Fold it into an existing skill where one owns the subject.
-4. Leave out anything whose time has not come, and say so in the report.
+4. Leave out what serves a different kind of product, and say so in the report.
 
 ## Shape
 
@@ -46,6 +50,14 @@ prevented there and whether a game built this way can make that mistake.
   `description`, one line each, with no colon followed by a space.
 - `description` says what it covers and when to load it, in the words a request
   would use, and names the neighbor when two could match.
+  Good: "Save and restore a game safely - ... Use when adding or renaming a stored
+  property, when a save fixture fails". Bad: "Best practices for saves", which
+  matches no request.
+- A rule still makes sense with its example deleted. If only the example carries
+  it, the next reader copies the example instead of the rule.
+- A claim about something outside the repository (an Apple interface, a store rule)
+  carries its link and the date it was checked. If it was not checked, leave it
+  out.
 - The body is English and short; aim for under 100 lines. Write the decision and
   its reason. Leave out what a capable developer does anyway.
 - Do not assign a model or effort to any step.

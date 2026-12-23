@@ -1,0 +1,29 @@
+[
+  {
+    "skills": [
+      "writing-issues"
+    ],
+    "query": "Turn this specification into issues.",
+    "expected_behavior": [
+      "Compare it with the code, propose a list cut by what the player can do, with dependencies and stops for playing, get agreement, then file in dependency order and verify the numbers."
+    ]
+  },
+  {
+    "skills": [
+      "writing-issues"
+    ],
+    "query": "File an issue for the jump feeling heavy.",
+    "expected_behavior": [
+      "Put the feel under what is decided by playing with the moment to try, and do not invent a test for it."
+    ]
+  },
+  {
+    "skills": [
+      "writing-issues"
+    ],
+    "query": "Make an issue that says improve the shop.",
+    "expected_behavior": [
+      "Ask what is wrong or missing, because it has no value and no yes-or-no condition, instead of filing it as is."
+    ]
+  }
+]

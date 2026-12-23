@@ -69,6 +69,14 @@ several seeds. It measures a scripted player, not a person.
 - A port gets one in-memory fake that can inject failures and count calls
   (`InMemorySaveStore`), not a mock of each call. A test of the real file store
   uses its own temporary folder.
+- Keep the fake honest. Write what the port promises as one set of cases and run it
+  against the fake and the real implementation. Then break one promise in the fake
+  and see the set fail; a set that still passes checks nothing.
+- Test a failure by its case (`#expect(throws: SaveError.corrupted)`), not by its
+  message.
+- A suite that needs a prepared state builds it through commands in a small helper
+  named for the situation (`gameWithOneLevelLeft()`), so each test shows only what
+  matters to it.
 - `SaveFixture` strings are bytes an earlier build wrote. When a fixture test
   fails, the save format broke: fix the code or add a version.
 - When `ArchitectureBoundaryTests` fails, move the code to the right target

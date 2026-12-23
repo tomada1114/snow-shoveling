@@ -39,22 +39,37 @@ No global `let` and no shared constants file.
 
 ## Errors and logs
 
-- No `try!` and no force unwrap in shipped code.
-- Do not swallow an error. `try?` is fine where the next line turns `nil` into a
-  decision, as `SaveCodec` does. A save that failed to write must reach a caller
-  that can act on it.
-- `print` is for `GamePreview` only. Elsewhere use `os.Logger`, and do not log
-  what the player's save contains.
+- No `try!` and no force unwrap in shipped code. `try?` is fine only where the next
+  line turns `nil` into a decision.
+- `print` is for `GamePreview` only. Elsewhere use `os.Logger`, and do not log what
+  the player's save contains.
+- What becomes an error, where it is caught and what the player hears is
+  [designing-errors](../designing-errors/SKILL.md).
 
 ## Concurrency and two platforms
 
 - The package builds in Swift 6 mode with warnings as errors. UI-facing state is
   `@MainActor` (`GameStore`, `GameSession`); rules are plain values.
 - Do not silence a diagnostic with `@unchecked Sendable` or
-  `nonisolated(unsafe)`. Make the type a value or isolate it; if neither works,
-  ask the owner.
+  `nonisolated(unsafe)`. If the table below does not help, ask the owner.
+- Use structured `async` calls. A `Task { }` needs an owner that cancels it. No
+  `DispatchQueue.main.async` to escape an isolation error, and no sleep to wait for
+  something that has an event.
 - The package compiles for macOS and iOS. Put a platform type behind `#if os`,
   and run both `just test` and `just build`, because each compiles one side.
+
+## Read the diagnostic as a design question
+
+| Message is about | Usual fix |
+| --- | --- |
+| Sending a non-`Sendable` value | Pass the few values needed, or make the type a struct of values |
+| Main-actor state used from outside | Mark the caller `@MainActor`, or compute from a copied value |
+| Mutable global or `static var` | A `static let`, or a property of the object that owns it |
+| A protocol requirement crossing isolation | Isolate the protocol if every use is on the main actor |
+| A closure that captures `self` and outlives it | `[weak self]`, or pass a value |
+| A function or type too long | Extract the part that has a name of its own, not lines at random |
+| A bare number | Name it in the home given above |
+| Unused code | Delete it |
 
 ## Self-check
 

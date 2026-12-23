@@ -1,0 +1,29 @@
+[
+  {
+    "skills": [
+      "building-app-screens"
+    ],
+    "query": "Add a results screen after each level.",
+    "expected_behavior": [
+      "Put it in SwiftUI as another case of the one optional panel value, pause and resume the scene from that value, take listed values from GameCore, and check it in Simulator at the smallest size and largest text."
+    ]
+  },
+  {
+    "skills": [
+      "building-app-screens"
+    ],
+    "query": "The shop button is cut off when I use large text.",
+    "expected_behavior": [
+      "Keep text styles and change the layout at accessibility sizes instead of shrinking the font, and look at the largest size on the smallest phone."
+    ]
+  },
+  {
+    "skills": [
+      "building-app-screens"
+    ],
+    "query": "Show the live combo counter as a SwiftUI overlay on the scene.",
+    "expected_behavior": [
+      "Point out that numbers seen during play belong in the scene, where the Mac images show them, and build it there."
+    ]
+  }
+]

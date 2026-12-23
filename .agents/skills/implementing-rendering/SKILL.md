@@ -24,7 +24,10 @@ to `GameStore`, animates the returned `GameEvent`s, and then lays itself out fro
 - Reuse nodes for anything that flies or repeats, and reset everything a previous
   use changed.
 - When many small parts change, redraw once per frame and only the changed area,
-  however many changes that frame received.
+  however many changes that frame received. Before trading clarity for speed,
+  measure ([profiling-performance](../profiling-performance/SKILL.md)).
+- With `reducesMotion` on, large movement, shaking and flashing become a fade or a
+  still change, and the player still learns the same thing.
 
 ## Where things go
 
@@ -35,7 +38,7 @@ to `GameStore`, animates the returned `GameEvent`s, and then lays itself out fro
 | A threshold that turns a finger movement into an action | GameCore | Tested with numbers, tuned in `Tuning` |
 | Finger input | `pointerDown/Moved/Up/Cancelled` in scene coordinates | iOS touches and replayed scenarios take the same path |
 | Numbers and buttons visible during play | SpriteKit | SwiftUI overlays are missing from Mac images |
-| Shop, map, settings, results | SwiftUI in `App/`, sending commands through `GameScene.send` | Text-heavy screens outside the play field |
+| Shop, map, settings, results | SwiftUI in `App/` ([building-app-screens](../building-app-screens/SKILL.md)), sending commands through `GameScene.send` | Text-heavy screens outside the play field |
 | Vibration, sound, opening a panel | Closures on the scene such as `onFeedback`, set by `App/` | The package stays free of device APIs |
 
 ## Constraints that bite

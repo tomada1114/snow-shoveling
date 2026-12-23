@@ -28,6 +28,9 @@ for them. A rename or a reformat needs no new test.
   A symbol that does not exist yet counts for new code. A filter that matched
   no test, or an unrelated compile error, proves nothing.
 - If it passes at once, it does not cover the change. Rewrite it.
+- List the edges before the first test: just under, exactly at, past, empty, twice,
+  after the end. Write the plain case first, then take the edges one by one, while
+  the rule is still cheap to change.
 
 ## Green, then refactor
 
@@ -45,6 +48,14 @@ Reproduce the sequence the player met with a fixed seed, and see the test fail
 with the bug's own symptom. Then fix the cause and keep the test. If the bug
 shows only on screen, let a scenario reproduce it, find the wrong decision, and
 start the test from there.
+
+## Signs the cycle was skipped
+
+- Several tests appear together with finished code, and none was seen failing.
+- The expected value was copied from what the code printed.
+- A test needs three fakes to reach one rule: the rule is in the wrong place.
+- The test changes with every refactor: it describes the steps, not the result.
+- Code was added for a case no test asked for.
 
 ## Self-check
 

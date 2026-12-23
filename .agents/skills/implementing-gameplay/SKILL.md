@@ -38,9 +38,12 @@ Rules live in the GameCore module, which knows nothing about screens or devices.
   Add the field there and read it from the rule.
 - Give each new value a lifetime: this gesture, this level, or the whole game.
 - `GameState` is the save. Changing a stored property's name or shape, or the raw
-  value of a saved enum, breaks saves on players' devices: bump
-  `SaveCodec.currentVersion`, keep decoding the old version from a frozen struct,
-  and add a new `SaveFixture` string instead of editing one.
+  value of a saved enum, breaks saves on players' devices. Follow
+  [saving-progress](../saving-progress/SKILL.md) in the same change.
+- Tell a tunable number from an invariant. A price is tuned; "progress never goes
+  below zero" is not, and gets a check, not a field. When two values must agree (a
+  step below its maximum, a table as long as the level count), test the shipped
+  `Tuning` for it, so a careless edit fails on the Mac.
 - GameCore imports no UI, rendering or device framework (lint and
   `ArchitectureBoundaryTests` enforce it). A device effect is a value GameCore
   chooses, such as `FeedbackCue`, that `App/` performs. Storage stays behind
@@ -50,6 +53,22 @@ Rules live in the GameCore module, which knows nothing about screens or devices.
 - What a screen lists (prices, availability, the next value) is computed in
   GameCore as a value. The screen and the auto-player read the same list, so they
   cannot disagree about what is affordable.
+
+## Structures this design does without
+
+Each of these solves a problem that the one path in already removes. Propose one
+only with the case it would fix.
+
+| Not used | Because |
+| --- | --- |
+| An event bus or notifications between parts | Events are returned to the one caller, in order |
+| A dependency container | `App/` builds a handful of objects by hand |
+| A protocol per type | A value needs no fake. A protocol is for the world outside: storage, the store, a clock |
+| An entity-component framework | The rules handle few kinds of thing; plain structs replay and save as they are |
+| Undo or replay by storing states | A seed and the list of commands already replay the game |
+
+Creating a state, a store or a tuning does nothing but fill in values: no file
+access, no timer. Work starts with a call someone can see.
 
 ## Self-check
 

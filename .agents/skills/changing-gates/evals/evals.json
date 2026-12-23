@@ -1,0 +1,29 @@
+[
+  {
+    "skills": [
+      "changing-gates"
+    ],
+    "query": "Add a check that nobody imports UIKit in the rules module.",
+    "expected_behavior": [
+      "Notice whether lint and the architecture test already do it, change both lists together if not, and show the check failing on a deliberate import."
+    ]
+  },
+  {
+    "skills": [
+      "changing-gates"
+    ],
+    "query": "SwiftLint complains that this function is too long. Just disable it here.",
+    "expected_behavior": [
+      "Split the function instead, and ask for the owner's agreement with the reason if an exception is really needed."
+    ]
+  },
+  {
+    "skills": [
+      "changing-gates"
+    ],
+    "query": "The new linter version reports 40 problems. Pin the old one.",
+    "expected_behavior": [
+      "Fix the findings in the same change as the version, and neither pin back nor switch the rules off without the owner's agreement."
+    ]
+  }
+]

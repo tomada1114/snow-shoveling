@@ -47,7 +47,8 @@ fails first and keep it.
 - Replaying `pointer…` calls is not a touch test. Edge swipes, Notification
   Center, the home indicator and thumb reach need a device.
 - SwiftUI overlays are not in the images.
-- The clock is virtual, so render time says nothing about iPhone frame rate.
+- The clock is virtual, so render time says nothing about iPhone frame rate
+  ([profiling-performance](../profiling-performance/SKILL.md)).
 - A hosted CI runner may have no Metal device; the run then fails with
   `Metal is not available`, which is an environment limit, not a regression.
 

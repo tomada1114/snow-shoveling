@@ -1,0 +1,29 @@
+[
+  {
+    "skills": [
+      "saving-progress"
+    ],
+    "query": "Rename the saved property coins to gold.",
+    "expected_behavior": [
+      "Treat it as a format change: raise the version, convert from a frozen struct, add a fixture from the old build and leave existing fixtures alone, unless no build was ever given out."
+    ]
+  },
+  {
+    "skills": [
+      "saving-progress"
+    ],
+    "query": "Some players lost everything after the update.",
+    "expected_behavior": [
+      "Reproduce with old bytes in a failing test, keep unreadable data untouched, and fix the decoding instead of starting a new game over it."
+    ]
+  },
+  {
+    "skills": [
+      "saving-progress"
+    ],
+    "query": "The save fixture test fails. Update the string so it passes.",
+    "expected_behavior": [
+      "Decline, explain that the bytes are what players have, and fix the decoder or add a version."
+    ]
+  }
+]

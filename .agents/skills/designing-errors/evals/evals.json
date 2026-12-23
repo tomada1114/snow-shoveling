@@ -1,0 +1,29 @@
+[
+  {
+    "skills": [
+      "designing-errors"
+    ],
+    "query": "What should happen when saving fails?",
+    "expected_behavior": [
+      "Keep playing, return the failure to the caller, retry at the next moment, tell the player only if progress is at risk, and log once without save contents."
+    ]
+  },
+  {
+    "skills": [
+      "designing-errors"
+    ],
+    "query": "Throw an error when the player cannot afford an upgrade.",
+    "expected_behavior": [
+      "Explain that a refusal is normal play: no change, no events and a status in the offered list, not an error."
+    ]
+  },
+  {
+    "skills": [
+      "designing-errors"
+    ],
+    "query": "Wrap this in try? so the warning goes away.",
+    "expected_behavior": [
+      "Ask who acts on the failure, and handle or translate it unless the reason truly makes no difference."
+    ]
+  }
+]

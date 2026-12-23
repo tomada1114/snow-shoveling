@@ -1,0 +1,29 @@
+[
+  {
+    "skills": [
+      "integrating-system-apis"
+    ],
+    "query": "Vibrate when a level is cleared.",
+    "expected_behavior": [
+      "Return a cue value from GameCore, play it in App with a prepared generator, test when the cue fires on the Mac, and leave the feel to the owner's device."
+    ]
+  },
+  {
+    "skills": [
+      "integrating-system-apis"
+    ],
+    "query": "Let players share a screenshot of their score.",
+    "expected_behavior": [
+      "Use the system share surface, which needs no permission, build the content from GameCore values and handle a cancelled share."
+    ]
+  },
+  {
+    "skills": [
+      "integrating-system-apis"
+    ],
+    "query": "Ask for notification permission on first launch.",
+    "expected_behavior": [
+      "Advise asking when the player chooses the feature, model not asked, refused and granted, and add any setup only after the owner agrees."
+    ]
+  }
+]

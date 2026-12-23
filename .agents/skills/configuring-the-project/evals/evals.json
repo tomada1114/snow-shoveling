@@ -1,0 +1,29 @@
+[
+  {
+    "skills": [
+      "configuring-the-project"
+    ],
+    "query": "Add a library for confetti.",
+    "expected_behavior": [
+      "Go through need, license, weight, build-time code and platforms, show what the scene can already do, and ask the owner before adding anything."
+    ]
+  },
+  {
+    "skills": [
+      "configuring-the-project"
+    ],
+    "query": "Change the minimum iOS version.",
+    "expected_behavior": [
+      "Ask the owner first, then edit project.yml and the package together and regenerate instead of using the Xcode window."
+    ]
+  },
+  {
+    "skills": [
+      "configuring-the-project"
+    ],
+    "query": "Put my team ID in project.yml so it signs automatically.",
+    "expected_behavior": [
+      "Decline to put it in a tracked file and offer an untracked place, with the owner's agreement on signing."
+    ]
+  }
+]

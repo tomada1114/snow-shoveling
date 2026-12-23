@@ -1,0 +1,29 @@
+[
+  {
+    "skills": [
+      "profiling-performance"
+    ],
+    "query": "The game stutters when many coins fly.",
+    "expected_behavior": [
+      "Count nodes on the Mac first, reuse nodes from a pool, compare the count before and after, and leave the frame rate to a measurement on the device."
+    ]
+  },
+  {
+    "skills": [
+      "profiling-performance"
+    ],
+    "query": "Is it running at 60 fps on an iPhone?",
+    "expected_behavior": [
+      "Say that Mac scenarios and Simulator cannot answer it, and name the scene, build and readout for the owner to try."
+    ]
+  },
+  {
+    "skills": [
+      "profiling-performance"
+    ],
+    "query": "Rewrite the particle code in Metal so it is faster.",
+    "expected_behavior": [
+      "Ask for a measurement showing that this is the slow part before any rewrite, and check the cheaper usual causes first."
+    ]
+  }
+]

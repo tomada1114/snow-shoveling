@@ -1,0 +1,29 @@
+[
+  {
+    "skills": [
+      "writing-repo-scripts"
+    ],
+    "query": "Write a script that finds unused images.",
+    "expected_behavior": [
+      "Use standard-library Python with its root as an argument, tests in a temporary folder including the empty case, and a message that names the next step."
+    ]
+  },
+  {
+    "skills": [
+      "writing-repo-scripts"
+    ],
+    "query": "The script passes here but fails in the hook.",
+    "expected_behavior": [
+      "Check the GIT_ variables, the path to pinned tools and staged versus working content before changing the logic."
+    ]
+  },
+  {
+    "skills": [
+      "writing-repo-scripts"
+    ],
+    "query": "Write a shell script that computes how long a level takes.",
+    "expected_behavior": [
+      "Point to the auto-player in Swift, which knows the rules, instead of repeating them in shell."
+    ]
+  }
+]

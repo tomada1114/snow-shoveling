@@ -3,7 +3,7 @@
     "skills": ["authoring-skills"],
     "query": "Copy the persisting-data skill from another iOS app into this repository.",
     "expected_behavior": [
-      "Adapt instead of copying: drop SwiftData, repositories and migrations that do not exist here, notice that implementing-gameplay already owns saves, and extend it only with reasoning this kind of game can use."
+      "Adapt instead of copying: drop SwiftData, repositories and migrations that do not exist here, notice that saving-progress already owns saves, and extend it only with reasoning this kind of game can use."
     ]
   },
   {
