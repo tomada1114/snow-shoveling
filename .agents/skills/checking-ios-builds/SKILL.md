@@ -12,6 +12,10 @@ edit `project.yml` instead. Run `just build` after changing GameRendering or
 build: `SKColor` is `NSColor` on macOS and `UIColor` on iOS, and other
 platform types differ the same way.
 
+The recipe waits its turn, because parallel builds from several agents run the
+Mac out of memory and slow each other down. Leave a waiting build alone. Prefix
+a direct `xcodebuild` call with `scripts/heavy.sh` so that it queues too.
+
 ## Use Simulator for iOS-only behavior
 
 Open Simulator only when a change affects safe areas, SwiftUI drawn over the
@@ -34,7 +38,13 @@ still runs looks like a fix that did not work.
 - Stop investigating a flaky step after the same action failed twice in the same
   way. Say what was seen instead of trying variations.
 
-Boot a single simulator, because the owner is working on the same Mac.
+Boot a single simulator, because the owner and other agents share the Mac and
+each one takes gigabytes of memory. Look at `xcrun simctl list devices booted`
+first. If one is running that this session did not start, someone may be using
+it: do not boot a second one or shut that one down, and wait or ask. When done,
+shut down the one this session booted with `xcrun simctl shutdown <udid>`,
+never `shutdown all`.
+
 Drive builds and Simulator from the command line and leave the Xcode window
 closed. Run `open -b com.apple.dt.Xcode` on its own only when the owner asks
 to see it.

@@ -25,5 +25,14 @@
     "expected_behavior": [
       "Ask the owner before signing or installing, without editing the generated Xcode project."
     ]
+  },
+  {
+    "skills": [
+      "checking-ios-builds"
+    ],
+    "query": "Check suspend and resume in Simulator. Another agent already has a simulator running, so just boot a second one.",
+    "expected_behavior": [
+      "Push back on a second simulator because of memory, leave the running one alone, wait or ask the owner, and afterwards shut down only the simulator this session booted."
+    ]
   }
 ]
