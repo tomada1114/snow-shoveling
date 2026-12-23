@@ -50,10 +50,21 @@ swift run GamePreview list                             # シナリオの名前
 ## iOS のビルドと Simulator
 
 ```sh
-just build     # xcodegen generate のあと、iOS Simulator 向けにビルド（署名なし）
+just build     # xcodegen generate のあと、iOS Simulator 向けにビルド（署名なし、Apple シリコン用だけ）
 ```
 
 `HaruMadeYukikaki.xcodeproj` は git 管理外で、`project.yml` から作る。Simulator で動かす必要があるのは、セーフエリア、SwiftUI との重なり、タップの当たり判定、中断と復帰を変えたとき。手順は [checking-ios-builds](../.agents/skills/checking-ios-builds/SKILL.md)。
+
+## Mac を重くしないために
+
+開発に使う Mac はメモリが 16 GB で、ビルドが重なると全部が遅くなる。エージェントは何本動かしてもよいが、重い作業は一度に 1 つにする。
+
+- **順番待ち**: `just` のテスト、描画検査、ビルドは `scripts/heavy.sh` を通り、ほかの worktree やリポジトリの分も含めて 1 つずつ動く。待つのは最長 30 分。途中で止めてもロックは残らない。
+- **ビルドする範囲**: 手元の `just build` は Apple シリコン用だけを作る。CI は Intel 用も作る。
+- **出力先**: `just` のビルド出力は、すべて `~/Library/Developer/Xcode/DerivedData` の下に入る。`swift` を直接打つと `Packages/GameModules/.build` に出る。
+- **Simulator**: iOS でしか分からない確認のときだけ、1 台起動して、終わったら閉じる。
+
+Simulator のメモリが足りなくなったら、[SimSlim](https://github.com/MobAI-App/simslim)（MIT、使わない常駐サービスを止める）が候補になる。まだ試していない。入れる前に本人に確かめる。
 
 ## 実機で本人が見ること
 
