@@ -27,8 +27,7 @@
         "strict_required_status_checks_policy": false,
         "required_status_checks": [
           {"context": "Lint", "integration_id": 15368},
-          {"context": "Test & Preview", "integration_id": 15368},
-          {"context": "Build the app", "integration_id": 15368},
+          {"context": "Test, Preview & Build", "integration_id": 15368},
           {"context": "Workflow Security Lint", "integration_id": 15368}
         ]
       }
