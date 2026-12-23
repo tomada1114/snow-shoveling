@@ -63,6 +63,9 @@ changes in both in one commit.
   comment. `permissions` stays at `contents: read` unless a step needs more, and
   no secret reaches a pull request's code.
 - Give each job a time limit, so a hung simulator does not hold the queue.
+- Rerun by machine only a job that never got a runner. Tell it by GitHub's own
+  annotation, not by the red mark, and leave the run alone if any check failed: a
+  rerun that can turn a failed check green hides a flaky test.
 - A job name that branch protection requires is part of an interface. Renaming it
   blocks every pull request until the setting follows.
 
